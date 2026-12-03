@@ -33,25 +33,60 @@ document.querySelectorAll("a[data-goal]").forEach((a) =>
 
 show("consultoria");
 
-/* Gallery and real bench video — pause and reduced-motion preference. */
+
+/* Galeria editorial e vídeo silencioso em loop; controle único para os dois. */
 (() => {
- const hero=document.querySelector(".hero");
- const mq=matchMedia("(prefers-reduced-motion: reduce)");
- const img=hero.querySelector(".hero-result img"),ui=hero.querySelector(".hero-gallery-ui");
- const items=[["croissant-miolo.webp","Corte de croissant mostrando a laminação"],["croissant-listrado.webp","Croissant listrado"],["macaron-gatinhos.webp","Macarons decorados como gatinhos"],["torta-frutas.webp","Torta de frutas"]];
- let index=0,timer=0,paused=mq.matches,visible=true,loaded=false;
- const toggle=ui.querySelector(".hero-gallery-toggle"),count=ui.querySelector(".hero-gallery-count");
- const step=async n=>{const next=(index+n+items.length)%items.length;const url="assets/img/"+items[next][0];const image=new Image();image.src=url;try{await image.decode()}catch{return}index=next;img.src=url;img.alt=items[next][1];count.textContent=(index+1)+" / "+items.length;};
- const sync=()=>{clearInterval(timer);toggle.textContent=paused?"Retomar":"Pausar";toggle.setAttribute("aria-label",paused?"Retomar galeria":"Pausar galeria");if(!paused&&visible&&!document.hidden&&loaded)timer=setInterval(()=>step(1),4500)};
- ui.hidden=false;
- ui.querySelector(".hero-prev").onclick=()=>{paused=true;sync();step(-1)};
- ui.querySelector(".hero-next").onclick=()=>{paused=true;sync();step(1)};
- toggle.onclick=()=>{paused=!paused;sync()};
- const v=hero.querySelector(".hero-video"),start=hero.querySelector(".hero-video-start");start.hidden=false;
- const play=()=>{if(!v.querySelector("source").src){v.querySelector("source").src=v.querySelector("source").dataset.src;v.load()}v.hidden=false;start.hidden=true;v.play().catch(()=>{v.hidden=true;start.hidden=false})};
- start.onclick=play;
- const watch=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync();if(!visible)v.pause()},{threshold:.15});watch.observe(hero);
- document.addEventListener("visibilitychange",()=>{sync();if(document.hidden)v.pause()});
- mq.addEventListener("change",()=>{if(mq.matches){paused=true;v.pause()}sync()});
- const ready=()=>{loaded=true;sync()};if(document.readyState==="complete")ready();else window.addEventListener("load",ready,{once:true});sync();
+ const hero=document.querySelector(".hero-exp-ab");
+ const gallery=hero.querySelector(".hero-gallery");
+ const layers=[...gallery.querySelectorAll(".hero-slide")];
+ const video=hero.querySelector(".hero-video");
+ const source=video.querySelector("source");
+ const control=hero.querySelector(".hero-motion-toggle");
+ const label=control.querySelector("span");
+ const preference=matchMedia("(prefers-reduced-motion: reduce)");
+ const items=[
+  ["torta-frutas.webp","Torta com morangos, cerejas e mirtilos em prato rosa"],
+  ["croissant-listrado.webp","Croissant com listras vermelhas e massa dourada"],
+  ["pavlova.webp","Pavlova com morango, amora e mirtilo"],
+  ["bolo-flor.webp","Bolo com cobertura clara, mirtilos e flor roxa"]
+ ];
+ let active=0,index=0,timer=0,paused=preference.matches,visible=false,loaded=false,busy=false,revision=0;
+ const allowed=()=>loaded&&visible&&!document.hidden&&!paused;
+ const sync=()=>{
+  clearTimeout(timer);revision++;
+  control.setAttribute("aria-pressed",String(paused));
+  label.textContent=paused?"Retomar movimento":"Pausar movimento";
+  if(!allowed()){video.pause();return}
+  timer=setTimeout(next,5500);
+  if(!source.getAttribute("src")){source.src=source.dataset.src;video.load()}
+  video.play().catch(()=>{video.classList.remove("is-playing")});
+ };
+ async function next(){
+  if(!allowed()||busy)return;
+  busy=true;
+  const token=revision,idx=(index+1)%items.length,other=1-active;
+  const [name,alt]=items[idx],layer=layers[other];
+  layer.src="assets/img/"+name;
+  try{
+   await layer.decode();
+   if(token!==revision||!allowed())return;
+   layer.alt=alt;layer.removeAttribute("aria-hidden");
+   layers[active].alt="";layers[active].setAttribute("aria-hidden","true");
+   layer.classList.add("is-active");layers[active].classList.remove("is-active");
+   active=other;index=idx;
+  }catch{/* preservar o quadro visível se a próxima foto falhar */}
+  finally{busy=false;if(allowed()){clearTimeout(timer);timer=setTimeout(next,5500)}}
+ }
+ video.muted=true;
+ video.addEventListener("playing",()=>video.classList.add("is-playing"));
+ video.addEventListener("error",()=>video.classList.remove("is-playing"));
+ control.hidden=false;
+ control.addEventListener("click",()=>{paused=!paused;sync()});
+ preference.addEventListener("change",e=>{paused=e.matches;sync()});
+ document.addEventListener("visibilitychange",sync);
+ const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync()},{threshold:.1});
+ observer.observe(hero.querySelector(".hero-visual"));
+ const ready=()=>{loaded=true;sync()};
+ if(document.readyState==="complete")ready();else window.addEventListener("load",ready,{once:true});
+ sync();
 })();

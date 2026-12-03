@@ -68,12 +68,18 @@
           <svg class="hero-doodle" viewBox="0 0 60 60" aria-hidden="true"><path d="M12 26L5 14M25 17L24 4M38 23L48 10" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg><figcaption>A profissional</figcaption>
         </figure>
         <figure class="hero-frame hero-result">
-          <img src="assets/img/croissant-miolo.webp" width="900" height="1025" decoding="async" alt="Corte de um croissant mostrando as camadas e os alvéolos">
-          <div class="hero-gallery-ui" hidden><button type="button" class="hero-prev" aria-label="Produção anterior">‹</button><span class="hero-gallery-count" aria-hidden="true">1 / 4</span><button type="button" class="hero-next" aria-label="Próxima produção">›</button><button type="button" class="hero-gallery-toggle" aria-label="Pausar galeria">Pausar</button></div><figcaption>O resultado</figcaption>
+          <div class="hero-media-stack hero-gallery">
+            <img class="hero-slide is-active" src="assets/img/torta-frutas.webp" width="900" height="1125" decoding="async" alt="Torta com morangos, cerejas e mirtilos em prato rosa">
+            <img class="hero-slide" src="assets/img/torta-frutas.webp" width="900" height="1125" decoding="async" alt="" aria-hidden="true">
+          </div>
+          <figcaption>O resultado</figcaption>
         </figure>
         <figure class="hero-frame hero-process">
-          <img src="assets/img/massa-esticada.webp" width="900" height="1005" decoding="async" alt="Mãos abrindo uma massa fina e translúcida">
-          <video class="hero-video" controls muted playsinline preload="none" poster="assets/video/mise-en-place.jpg" aria-label="Vídeo de bancada: mise en place" hidden><source data-src="assets/video/mise-en-place.mp4" type="video/mp4"></video><button type="button" class="hero-video-start" hidden aria-label="Reproduzir vídeo de bancada"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l12-7z"/></svg></button><figcaption>O processo</figcaption>
+          <div class="hero-media-stack">
+            <img src="assets/video/mise-en-place.jpg" width="540" height="960" decoding="async" alt="Bancada com laranjas e utensílios durante o preparo">
+            <video class="hero-video" muted loop playsinline preload="none" poster="assets/video/mise-en-place.jpg" aria-hidden="true" tabindex="-1"><source data-src="assets/video/mise-en-place.mp4" type="video/mp4"></video>
+          </div>
+          <figcaption>O processo</figcaption>
         </figure>
       </div>
       <div class="hero-details">
@@ -84,6 +90,7 @@
         </div>
       </div>
     </div>
+    <div class="hero-motion-bar"><button class="hero-motion-toggle" type="button" hidden aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="motion-pause-icon" d="M7 4v12M13 4v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="motion-play-icon" d="M6 4l10 6-10 6z" fill="currentColor"/></svg><span>Pausar movimento</span></button></div>
     <ul class="hero-credentials" aria-label="Formação e trajetória">
       <li><span>Docência</span><strong>SENAC</strong></li>
       <li><span>Que Seja Doce · GNT, 2022</span><strong>Vencedora do desafio peruano</strong></li>
