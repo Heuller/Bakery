@@ -58,6 +58,8 @@ with sync_playwright() as p:
     page.wait_for_function("document.querySelector('.hero-video').currentTime > 0.1 && !document.querySelector('.hero-video').paused",timeout=20000)
     video_playing=page.locator(".hero-video").evaluate("(v)=>!v.paused && v.currentTime>0.1")
     page.locator(".hero-result").scroll_into_view_if_needed()
+    page.wait_for_function("!!document.querySelector('.hero-slide.is-entering')",timeout=20000)
+    results.append({"width":1440,"source":"gallery-crossfade","checks":{"outgoing_opaque":page.locator(".hero-slide.is-active").evaluate("(e)=>getComputedStyle(e).opacity")=="1","incoming_animated":page.locator(".hero-slide.is-entering").evaluate("(e)=>getComputedStyle(e).animationName")=="pop-photo-in"}})
     page.wait_for_function("document.querySelector('.hero-slide.is-active').src.includes('croissant-listrado.webp')",timeout=20000)
     results.append({"width":1440,"source":"autoplay-normal","checks":{"video_playing":video_playing,"ticker_running":page.locator(".craft-track").evaluate("(e)=>getComputedStyle(e).animationName")=="oc-craft","gallery_advanced":page.locator(".hero-slide.is-active").get_attribute("src").endswith("croissant-listrado.webp")}})
     page.locator(".site-motion-toggle").click()

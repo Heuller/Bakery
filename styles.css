@@ -436,3 +436,30 @@ html[data-motion="paused"] .hero-actions a:hover svg,html[data-motion="paused"] 
  .pop-editorial .nav-contact:hover{background:var(--p2-ink)}
 }
 @media(max-width:350px){.pop-hero h1{font-size:2.25rem}.pop-kicker{font-size:.64rem;letter-spacing:.035em}.pop-editorial .nav .brand b{font-size:1.18rem}.pop-editorial .nav .brand>span{font-size:.61rem}}
+
+/* P2.1 — acabamento editorial, prioridade móvel. */
+.pop-editorial{--oc-display:var(--display)}
+.pop-portrait figcaption{background:transparent;color:var(--p2-ink);padding:0 2px;display:grid;grid-template-columns:minmax(0,1fr);gap:3px;margin-top:13px}
+.pop-portrait figcaption span:first-child{font-size:.98rem;letter-spacing:-.015em}
+.pop-portrait figcaption .pop-portrait-note{border:0;border-radius:0;background:transparent;padding:0;font:500 .74rem/1.4 var(--body)}
+.pop-details{padding-top:16px}
+.pop-lead{line-height:1.55}
+.pop-credentials{gap:13px 16px}
+.pop-credentials .pop-award{display:flex;align-items:center;gap:11px;padding:11px 13px}
+.pop-award>svg{width:22px;height:22px;flex:none;color:var(--p2-red)}
+.pop-award>div{min-width:0;display:grid;gap:3px}
+.pop-credentials li:not(.pop-award){padding-top:2px}
+.pop-bench-grid{gap:28px}
+.pop-bench .hero-frame{background:transparent;border:0;border-radius:0;box-shadow:none;overflow:visible}
+.pop-bench .hero-media-stack{border:1.5px solid var(--p2-ink);border-radius:14px;overflow:hidden}
+.pop-bench .hero-frame figcaption{margin-top:9px;border:0;border-radius:0;background:transparent;color:var(--p2-ink);border-bottom:1px solid #cfbdae;display:flex;justify-content:space-between;gap:12px;padding:4px 1px 13px}
+.pop-bench figcaption strong{font-size:1.15rem}
+.pop-bench figcaption small{font-size:.81rem;line-height:1.45}
+.pop-bench figcaption>svg{width:23px;height:23px;flex:none;color:var(--p2-red)}
+.pop-bench .hero-process figcaption{background:transparent}
+.pop-editorial .hero-gallery .hero-slide{transition:none}
+.pop-editorial .hero-gallery .hero-slide.is-entering{animation:pop-photo-in 1s cubic-bezier(.4,0,.2,1) both;opacity:1}
+@keyframes pop-photo-in{from{opacity:0}to{opacity:1}}
+html[data-motion="paused"] .pop-editorial .hero-gallery .hero-slide.is-entering{animation:none!important;opacity:0}
+@media(prefers-reduced-motion:reduce){.pop-editorial .hero-gallery .hero-slide.is-entering{animation:none!important;opacity:1}}
+@media(min-width:701px){.pop-portrait figcaption{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px}.pop-portrait figcaption .pop-portrait-note{text-align:right;max-width:24ch}.pop-details{padding-top:24px}}
