@@ -67,6 +67,7 @@ with sync_playwright() as p:
         rep=page.locator(".pop-repertoire")
         rep.locator(".rep-tools summary").scroll_into_view_if_needed()
         results.append({"width":width,"source":"repertoire-default","checks":{"count":rep.locator(".rep-item:visible").count()==8,"total":rep.locator(".rep-item").count()==12,"filters_closed":rep.locator(".rep-tools").get_attribute("open") is None,"attribution":"meus alunos" in rep.locator(".sub").inner_text(),"bench_title":page.locator("#pop-bench-title").inner_text().replace("\n"," ")=="O que a gente faz também ensina."}})
+        results.append({"width":width,"source":"repertoire-corrected-names","checks":{"croissant":rep.locator('a[href="assets/img/croissant-listrado.webp"]').get_attribute("aria-label")=="Ampliar: Croissant","pain_au_chocolat":rep.locator('a[href="assets/img/pain-au-chocolat.webp"]').get_attribute("aria-label")=="Ampliar: Pain au chocolat","pao_de_milho":rep.locator('a[href="assets/img/pao-barca.webp"]').get_attribute("aria-label")=="Ampliar: Pão de milho"}})
         rep.locator(".rep-tools summary").click()
         for cat,n in [("paes",2),("folhados",4),("tortas",2),("doces",4)]:
             rep.locator(f'[data-filter="{cat}"]').click()
@@ -77,7 +78,7 @@ with sync_playwright() as p:
         photo=rep.locator(".rep-photo").first
         photo.click()
         dialog=rep.locator("dialog")
-        results.append({"width":width,"source":"repertoire-dialog","checks":{"open":dialog.evaluate("(d)=>d.open"),"title":dialog.locator("h3").inner_text()=="Croissant de frutas vermelhas","image":dialog.locator("img").evaluate("(i)=>i.decode().then(()=>i.naturalWidth>0)"),"previous_disabled":dialog.locator(".rep-prev").is_disabled()}})
+        results.append({"width":width,"source":"repertoire-dialog","checks":{"open":dialog.evaluate("(d)=>d.open"),"title":dialog.locator("h3").inner_text()=="Croissant","image":dialog.locator("img").evaluate("(i)=>i.decode().then(()=>i.naturalWidth>0)"),"previous_disabled":dialog.locator(".rep-prev").is_disabled()}})
         dialog.locator(".rep-next").click()
         results.append({"width":width,"source":"repertoire-dialog-next","checks":{"next":dialog.locator("h3").inner_text()=="Pavlova de frutas vermelhas"}})
         page.keyboard.press("Escape")
