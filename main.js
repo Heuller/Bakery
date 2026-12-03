@@ -34,58 +34,66 @@ document.querySelectorAll("a[data-goal]").forEach((a) =>
 show("consultoria");
 
 
-/* Galeria editorial e vídeo silencioso em loop; controle único para os dois. */
+
+/* Preferência global persistente; controle único no rodapé. */
 (() => {
- const hero=document.querySelector(".hero-exp-ab");
- const gallery=hero.querySelector(".hero-gallery");
- const layers=[...gallery.querySelectorAll(".hero-slide")];
- const video=hero.querySelector(".hero-video");
- const source=video.querySelector("source");
- const control=hero.querySelector(".hero-motion-toggle");
- const label=control.querySelector("span");
+ const root=document.documentElement,hero=document.querySelector(".hero-exp-ab");
+ const layers=[...hero.querySelectorAll(".hero-slide")],video=hero.querySelector(".hero-video"),source=video.querySelector("source");
+ const control=document.querySelector(".site-motion-toggle"),label=control.querySelector("span");
  const preference=matchMedia("(prefers-reduced-motion: reduce)");
- const items=[
-  ["torta-frutas.webp","Torta com morangos, cerejas e mirtilos em prato rosa"],
-  ["croissant-listrado.webp","Croissant com listras vermelhas e massa dourada"],
-  ["pavlova.webp","Pavlova com morango, amora e mirtilo"],
-  ["bolo-flor.webp","Bolo com cobertura clara, mirtilos e flor roxa"]
- ];
- let active=0,index=0,timer=0,paused=preference.matches,visible=false,loaded=false,busy=false,revision=0;
+ const items=[["torta-frutas.webp","Torta com morangos, cerejas e mirtilos em prato rosa"],["croissant-listrado.webp","Croissant com listras vermelhas e massa dourada"],["pavlova.webp","Pavlova com morango, amora e mirtilo"],["bolo-flor.webp","Bolo com cobertura clara, mirtilos e flor roxa"]];
+ let saved=null;try{saved=localStorage.getItem("bakery-motion")}catch{}
+ let paused=preference.matches||saved==="paused",visible=false,videoVisible=false,loaded=false,active=0,index=0,timer=0,busy=false,revision=0,videoRequest=0;
  const allowed=()=>loaded&&visible&&!document.hidden&&!paused;
+ const videoAllowed=()=>allowed()&&videoVisible;
+ const schedule=()=>{clearTimeout(timer);if(allowed()&&!busy)timer=setTimeout(next,5500)};
+ const syncVideo=()=>{
+  const request=++videoRequest;
+  if(!videoAllowed()){video.pause();return}
+  const start=()=>{
+   if(request!==videoRequest||!videoAllowed())return;
+   if(!source.getAttribute("src")){source.src=source.dataset.src;video.load()}
+   video.play().catch(()=>video.classList.remove("is-playing"));
+  };
+  if(source.getAttribute("src"))start();
+  else if("requestIdleCallback" in window)requestIdleCallback(start,{timeout:1500});
+  else setTimeout(start,400);
+ };
  const sync=()=>{
-  clearTimeout(timer);revision++;
+  revision++;
+  root.dataset.motion=paused?"paused":"running";
   control.setAttribute("aria-pressed",String(paused));
-  label.textContent=paused?"Retomar movimento":"Pausar movimento";
-  if(!allowed()){video.pause();return}
-  timer=setTimeout(next,5500);
-  if(!source.getAttribute("src")){source.src=source.dataset.src;video.load()}
-  video.play().catch(()=>{video.classList.remove("is-playing")});
+  label.textContent=paused?"Retomar movimentos":"Reduzir movimentos";
+  schedule();syncVideo();
  };
  async function next(){
   if(!allowed()||busy)return;
   busy=true;
   const token=revision,idx=(index+1)%items.length,other=1-active;
-  const [name,alt]=items[idx],layer=layers[other];
-  layer.src="assets/img/"+name;
+  const [name,alt]=items[idx],layer=layers[other],outgoing=layers[active];
   try{
-   await layer.decode();
+   layer.src="assets/img/"+name;await layer.decode();
    if(token!==revision||!allowed())return;
+   layer.classList.add("is-entering");
+   // A imagem anterior fica totalmente opaca por trás da nova: sem clarão de fundo.
+   await new Promise(resolve=>setTimeout(resolve,preference.matches?0:1000));
+   if(token!==revision||!allowed()){layer.classList.remove("is-entering");return}
    layer.alt=alt;layer.removeAttribute("aria-hidden");
-   layers[active].alt="";layers[active].setAttribute("aria-hidden","true");
-   layer.classList.add("is-active");layers[active].classList.remove("is-active");
-   active=other;index=idx;
-  }catch{/* preservar o quadro visível se a próxima foto falhar */}
-  finally{busy=false;if(allowed()){clearTimeout(timer);timer=setTimeout(next,5500)}}
+   outgoing.alt="";outgoing.setAttribute("aria-hidden","true");
+   layer.classList.add("is-active");layer.classList.remove("is-entering");
+   outgoing.classList.remove("is-active");active=other;index=idx;
+  }catch{layer.classList.remove("is-entering")}
+  finally{busy=false;schedule()}
  }
  video.muted=true;
  video.addEventListener("playing",()=>video.classList.add("is-playing"));
  video.addEventListener("error",()=>video.classList.remove("is-playing"));
- control.hidden=false;
- control.addEventListener("click",()=>{paused=!paused;sync()});
- preference.addEventListener("change",e=>{paused=e.matches;sync()});
+ control.hidden=false;document.querySelector(".skip-motion").hidden=false;
+ control.addEventListener("click",()=>{paused=!paused;saved=paused?"paused":"running";try{localStorage.setItem("bakery-motion",saved)}catch{}sync()});
+ preference.addEventListener("change",e=>{paused=e.matches||saved==="paused";sync()});
  document.addEventListener("visibilitychange",sync);
- const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync()},{threshold:.1});
- observer.observe(hero.querySelector(".hero-visual"));
+ new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync()},{threshold:.1}).observe(hero.querySelector(".hero-visual"));
+ new IntersectionObserver(entries=>{videoVisible=entries[0].isIntersecting;syncVideo()},{threshold:.15}).observe(hero.querySelector(".hero-process"));
  const ready=()=>{loaded=true;sync()};
  if(document.readyState==="complete")ready();else window.addEventListener("load",ready,{once:true});
  sync();
