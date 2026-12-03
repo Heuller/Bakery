@@ -10,9 +10,43 @@ Landing page estática, mobile-first, em português. HTML, CSS e JavaScript nati
 
 ## Estado da entrega — 03/12/2026
 
-Produção confirmada no commit 151efd41be51d18b4f83cfe23555f6548f65aa8d (Sprints 3–5). Candidata visual aprovada: 9b63ccb66a43f4f81e0c68d4362d2647a6a37049 (Sprint 7.3). Esta revisão de entrega é somente documental e preserva os arquivos públicos da candidata. Auditoria da 7.3: https://github.com/Heuller/Bakery/actions/runs/47171749420. Verificar resultado antes de publicar; não confundir aprovação visual, preview disponível e release autorizado.
+**Projeto concluído, aprovado pelo responsável e publicado em produção.** A versão final incorpora as Sprints 1–8, inclusive método de ensino, contato pelo Instagram e acabamento do rodapé. Não há novas intervenções criativas previstas. Alterações futuras são manutenção ou evolução sob solicitação.
 
-Leia [entrega e manutenção](docs/ENTREGA-E-MANUTENCAO.md), [auditoria global](docs/AUDITORIA-SPRINT7.md) e [registro de decisões](docs/ATELIE-BAKERY.md) antes de alterar o projeto. O histórico anterior do README está no Git; este documento substitui suas instruções obsoletas.
+| Registro | Evidência |
+|---|---|
+| Versão final auditada | [`d844ad836ee193f59a4c3f4115630e23000b2cf2`](https://github.com/Heuller/Bakery/commit/d844ad836ee193f59a4c3f4115630e23000b2cf2) |
+| Deployment final | [Vercel — dpl_HqgdMkWBYtGc1sfYdSZTwfyLXiH1](https://vercel.com/heullers-projects/umgoledegabi) |
+| Sprint 7.3 | [Auditoria 47171749420 — sucesso](https://github.com/Heuller/Bakery/actions/runs/47171749420) |
+| Sprint 8 | [Auditoria 47172527176 — sucesso](https://github.com/Heuller/Bakery/actions/runs/47172527176) |
+| Release anterior (referência de rollback) | `151efd41be51d18b4f83cfe23555f6548f65aa8d` — dpl_CLdsZFGodFx7E7BXDdyJXCoUcfo5 |
+
+Publicação autorizada expressamente pelo responsável, merge fast-forward de main sem divergência e deployment READY no domínio oficial. Na conferência pós-publicação: HTML, CSS, JavaScript e retrato principal retornaram HTTP 200; texto sobre respeito e afeto, canonical oficial, WhatsApp, link de mensagem direta do Instagram e CTA do rodapé presentes. Documentação de entrega e script de QA retornaram HTTP 404. Ambas as auditorias finalizaram com sucesso, incluindo Chromium, axe, jornada sem envio e Lighthouse. O commit de encerramento do README é exclusivamente documental, sem alteração dos arquivos servidos pelo site.
+
+### Histórico consolidado
+
+| Sprint | Entrega |
+|---|---|
+| 1 | Diagnóstico, planejamento e preservação do que funcionava |
+| 2 | Identidade Pop Editorial, hero fotográfico, galeria de produções próprias e vídeo |
+| 3 | Serviços: consultoria, treinamento de equipes e aulas particulares |
+| 4 | Repertório técnico responsivo, filtros, fotografias e diálogo acessível |
+| 5 | Trajetória, formação pedagógica, eventos, Que Seja Doce, imprensa e vídeo |
+| 6 | Método de trabalho, autonomia, paciência, respeito e afeto; contato geral |
+| 7 | Auditoria comparativa, carregamento de fontes, canonical, fallback sem JS, contato Instagram e rodapé |
+| 8 | Homologação, documentação, merge e publicação definitiva |
+
+Na Sprint 7.1, Lighthouse registrou mediana de desempenho mobile 91/100 e desktop 100/100, contra 86 e 99 na Sprint 6.1; acessibilidade, SEO e boas práticas 100 nas amostras. FCP mobile mediano de 1,54 s e CLS zero; LCP mediano de 3,42 s, acima da referência de 2,5 s. Esses números são laboratoriais da versão anterior ao acabamento 7.3; não são métricas de visitantes reais nem certificação integral de acessibilidade. Os relatórios finais estão nas execuções acima.
+
+### Decisões e pendências de manutenção
+
+- Posicionamento central: educadora gastronômica, com técnica, experiência, autonomia, paciência e afeto.
+- WhatsApp amarelo como contato primário, Instagram creme como alternativa de mensagem direta e botão rosa para o perfil no rodapé. Quatro modalidades de contato; não alterar sem motivo e aprovação.
+- Manter as galerias com atribuição distinta, as imagens reais, a formação pedagógica em destaque e o controle único de movimento no rodapé.
+- Confirmar com Gabriela a redação autobiográfica, a situação acadêmica das pós-graduações, a autoria e os direitos de uso de fotografias (especialmente GNT), vídeos e produções dos alunos.
+- Testar abertura dos aplicativos de contato, reprodução incorporada do YouTube, matérias da CBN em navegador real, Safari/iOS, Firefox e navegador interno do Instagram. Não enviar mensagens durante QA; não tratar links presentes como entrega efetiva de mensagens.
+- Não instalar rastreamento nem prometer resultados, preços, credenciais ou disponibilidade sem confirmação. Documentação fora do deployment não altera permissões do GitHub ou Drive.
+
+Leia [entrega e manutenção](docs/ENTREGA-E-MANUTENCAO.md), [auditoria global](docs/AUDITORIA-SPRINT7.md) e [registro de decisões](docs/ATELIE-BAKERY.md) antes de alterar o projeto. Esses documentos preservam registros históricos e gates da época; para o estado final de publicação, prevalece este README. As ressalvas externas não foram declaradas resolvidas pelo encerramento técnico.
 
 ## Arquitetura
 
