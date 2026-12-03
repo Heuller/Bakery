@@ -32,3 +32,5 @@ document.querySelectorAll("a[data-goal]").forEach((a) =>
 );
 
 show("consultoria");
+
+(()=>{const r=document.querySelector(".hero-ribbon"),b=r.querySelector("button"),mq=matchMedia("(prefers-reduced-motion: reduce)");let paused=mq.matches;const sync=()=>{r.classList.toggle("is-running",!paused&&!mq.matches);b.textContent=paused?"Retomar faixa":"Pausar faixa";b.setAttribute("aria-pressed",String(paused))};b.hidden=false;b.onclick=()=>{paused=!paused;sync()};mq.addEventListener("change",()=>{paused=mq.matches;sync()});sync()})();

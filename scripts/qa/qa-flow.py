@@ -29,6 +29,7 @@ with sync_playwright() as p:
         page.locator(".hero-visual img").evaluate_all("(images)=>Promise.all(images.map(i=>i.decode()))")
         box=portrait.bounding_box()
         results.append({"width":width,"source":"hero","checks":{"title":page.locator("#hero-title").is_visible(),"photos":page.locator(".hero-visual img").count()==3,"photos_loaded":page.locator(".hero-visual img").evaluate_all("(images)=>images.every(i=>i.complete && i.naturalWidth>0)"),"portrait_in_first_view":bool(box and box["y"]<height and min(box["y"]+box["height"],height)-max(box["y"],0)>=100),"secondary_target":page.locator(".hero-secondary").get_attribute("href")=="#aulas","primary_target":page.locator(".hero-primary").get_attribute("href")=="#contato"}})
+        results.append({"width":width,"source":"hero-ribbon","checks":{"reduced_motion_paused":page.locator(".hero-ribbon-toggle").inner_text()=="Retomar faixa"}})
         for goal in ["consultoria","treinamento","aula"]:
             page.locator(f'button.goal[data-goal="{goal}"]').click()
             link=urlsplit(page.locator("#wa-go").get_attribute("href"))
