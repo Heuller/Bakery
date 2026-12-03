@@ -108,10 +108,18 @@ with sync_playwright() as p:
 
         results.append({"width":width,"source":"story-award","checks":{"visible":award.is_visible(),"scope":"desafio dedicado à confeitaria peruana" in award.inner_text(),"recipe":award.locator(".award-links a").first.get_attribute("href")=="https://receitas.globo.com/receitas-da-tv/que-seja-doce/releitura-de-suspiro-limeno-gnt.ghtml","episode":award.locator(".award-links a").nth(1).get_attribute("href")=="https://globoplay.globo.com/v/10545137/"}})
         method=page.locator("#metodo")
-        results.append({"width":width,"source":"method","checks":{"four_steps":method.locator(".method-steps .step").count()==4,"teaching_principle":method.locator(".method-principle").is_visible(),"autonomy":"autonomia" in method.inner_text().lower(),"general_goal":page.locator('button.goal[data-goal="geral"]').count()==1}})
+        results.append({"width":width,"source":"method","checks":{"four_steps":method.locator(".method-steps .step").count()==4,"teaching_principle":method.locator(".method-principle").is_visible(),"autonomy":"autonomia" in method.inner_text().lower(),"care":"respeito e afeto" in method.locator(".method-principle").inner_text() and "paciência" in method.locator(".method-principle").inner_text(),"general_goal":page.locator('button.goal[data-goal="geral"]').count()==1}})
         award.locator(".story-contact").click()
         results.append({"width":width,"source":"story-contact","checks":{"anchor":urlsplit(page.url).fragment=="contato","general_selected":page.locator('button.goal[data-goal="geral"]').get_attribute("aria-pressed")=="true","general_message":page.locator("#preview").inner_text()=="Olá, Gabi! Vi o seu site e gostaria de conversar.","whatsapp_text":parse_qs(urlsplit(page.locator("#wa-go").get_attribute("href")).query).get("text",[""])[0]=="Olá, Gabi! Vi o seu site e gostaria de conversar."}})
         ctx.close()
+    # Fallback do contato sem JavaScript, sem abrir WhatsApp.
+    ctx=browser.new_context(viewport={"width":390,"height":844},java_script_enabled=False)
+    ctx.route("**/*",lambda r: r.continue_() if r.request.method in ("GET","HEAD") and urlsplit(r.request.url).netloc==urlsplit(url).netloc else r.abort())
+    page=ctx.new_page()
+    page.goto(url,wait_until="domcontentloaded")
+    fallback=urlsplit(page.locator("#wa-go").get_attribute("href"))
+    results.append({"width":390,"source":"contact-nojs","checks":{"link":fallback.scheme=="https" and fallback.hostname=="wa.me","message":parse_qs(fallback.query).get("text")==[page.locator("#preview").inner_text()],"goals_hidden":not page.locator(".goals").is_visible(),"cta_visible":page.locator("#wa-go").is_visible(),"canonical":page.locator('link[rel="canonical"]').get_attribute("href")=="https://umgoledegabi.vercel.app/"}})
+    ctx.close()
     # Validação de movimento automático real em perfil desktop padrão.
     ctx=browser.new_context(viewport={"width":1440,"height":900},reduced_motion="no-preference")
     ctx.route("**/*",lambda r: r.continue_() if r.request.method in ("GET","HEAD") and urlsplit(r.request.url).netloc==urlsplit(url).netloc else r.abort())

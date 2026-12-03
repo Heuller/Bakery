@@ -736,3 +736,7 @@ html[data-motion="paused"] .rep-photo:hover .rep-zoom{transform:none}
 .method-principle>p:last-child{font:400 .96rem/1.55 var(--body);max-width:63ch}
 .goal-general{font-size:.92em}
 @media(min-width:701px){.pop-method .method-steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.pop-method .step{padding:22px;gap:16px}.method-principle{padding:28px 30px}}
+
+/* Sprint 6.2/7.1 — afeto no ensino; espaçamento consistente entre exemplos. */
+.method-principle>p:not(.eyebrow){font:400 .96rem/1.55 var(--body);max-width:63ch}
+.method-principle>p:not(.eyebrow)+p{margin-top:11px}
