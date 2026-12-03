@@ -14,6 +14,16 @@ with sync_playwright() as p:
         page=ctx.new_page()
         page.goto(url,wait_until="domcontentloaded")
         page.wait_for_function("document.querySelector('#wa-go').href.includes('wa.me')")
+        if width < 960:
+            summary=page.locator(".nav-mobile summary")
+            summary.focus()
+            page.keyboard.press("Enter")
+            menu=page.locator(".nav-mobile")
+            results.append({"width":width,"source":"mobile-menu","checks":{"open":menu.get_attribute("open") is not None,"links":menu.locator("nav a:visible").count()==4,"contact":page.locator(".nav-contact").is_visible()}})
+            page.keyboard.press("Enter")
+            results.append({"width":width,"source":"mobile-menu-close","checks":{"closed":menu.get_attribute("open") is None}})
+        else:
+            results.append({"width":width,"source":"desktop-menu","checks":{"links":page.locator(".nav-links a:visible").count()==4,"contact":page.locator(".nav-contact").is_visible()}})
         for goal in ["consultoria","treinamento","aula"]:
             page.locator(f'button.goal[data-goal="{goal}"]').click()
             link=urlsplit(page.locator("#wa-go").get_attribute("href"))
