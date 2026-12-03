@@ -645,3 +645,9 @@ html[data-motion="paused"] .rep-photo:hover .rep-zoom{transform:none}
 .award-heading .eyebrow{color:var(--p2-ink)}
 .award-heading .eyebrow svg{color:var(--p2-red)}
 @media(min-width:701px){.story-portrait{width:min(calc(100% - 20px),480px)}.story-photo-frame{box-shadow:-12px 13px 0 var(--p2-ink)}.story-portrait-sticker{right:-8px;padding:11px 18px}}
+
+/* Sprint 5.3 — registro fotográfico do programa, preservando ambas as participantes. */
+.award-photo{min-width:0;margin:3px 6px 9px 0}
+.award-photo img{display:block;width:100%;height:auto;aspect-ratio:850/568;object-fit:contain;border:1.5px solid var(--p2-ink);border-radius:13px;box-shadow:4px 5px 0 var(--p2-ink);background:var(--p2-paper)}
+.award-photo figcaption{margin-top:12px;font:500 .75rem/1.4 var(--body);color:var(--p2-ink)}
+@media(min-width:701px){.award-editorial{grid-template-areas:"head photo" "copy photo";grid-template-columns:minmax(0,.95fr) minmax(0,1fr);gap:22px 35px}.award-heading{grid-area:head}.award-photo{grid-area:photo;align-self:center;margin:0 6px 8px 0}.award-copy{grid-area:copy}}

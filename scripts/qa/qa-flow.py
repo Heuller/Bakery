@@ -89,6 +89,11 @@ with sync_playwright() as p:
         photo.evaluate("(i)=>i.decode()")
         results.append({"width":width,"source":"story-profile","checks":{"title":story.locator("h2").inner_text()=="Da cozinha à sala de aula.","portrait_loaded":photo.evaluate("(i)=>i.naturalWidth>0"),"croissant_portrait":photo.get_attribute("src")=="assets/img/gabi-croissants-olhos.webp","sticker":story.locator(".story-portrait-sticker").inner_text()=="Docente SENAC","no_repeat_greeting":"Prazer, sou a" not in story.inner_text(),"gastronomia":"cursos de gastronomia" in story.inner_text(),"credentials":story.locator(".story-credentials > div").count()==3}})
         award=page.locator("#que-seja-doce")
+        award_photo=award.locator(".award-photo img")
+        award_photo.scroll_into_view_if_needed()
+        award_photo.evaluate("(i)=>i.decode()")
+        results.append({"width":width,"source":"award-photo","checks":{"visible":award_photo.is_visible(),"original_dimensions":award_photo.evaluate("(i)=>i.naturalWidth===850 && i.naturalHeight===568"),"uncropped":award_photo.evaluate("(i)=>getComputedStyle(i).objectFit")== "contain","within_viewport":award_photo.evaluate("(i)=>{const r=i.getBoundingClientRect();return r.left>=0 && r.right<=innerWidth}")}})
+
         results.append({"width":width,"source":"story-award","checks":{"visible":award.is_visible(),"scope":"desafio dedicado à confeitaria peruana" in award.inner_text(),"recipe":award.locator(".award-links a").first.get_attribute("href")=="https://receitas.globo.com/receitas-da-tv/que-seja-doce/releitura-de-suspiro-limeno-gnt.ghtml","episode":award.locator(".award-links a").nth(1).get_attribute("href")=="https://globoplay.globo.com/v/10545137/"}})
         award.locator(".story-contact").click()
         results.append({"width":width,"source":"story-contact","checks":{"anchor":urlsplit(page.url).fragment=="contato","general_message":page.locator("#preview").inner_text()=="Olá, Gabi! Vi o seu site e gostaria de conversar.","whatsapp_text":parse_qs(urlsplit(page.locator("#wa-go").get_attribute("href")).query).get("text",[""])[0]=="Olá, Gabi! Vi o seu site e gostaria de conversar."}})
