@@ -183,7 +183,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .cat { position: absolute; right: calc(var(--gutter) + clamp(24px, 6vw, 96px)); top: 0; width: clamp(96px, 10vw, 140px); transform: translateY(-96%); z-index: 2; }
 .contact-card { display: flex; flex-wrap: wrap; gap: 44px 56px; padding: clamp(28px, 5vw, 72px); background: var(--tomato); color: var(--paper); border: 2px solid var(--ink); border-radius: 40px; box-shadow: 12px 12px 0 var(--ink); }
 .contact-l, .contact-r { flex: 1 1 380px; min-width: 0; }
-.contact .eyebrow { color: var(--yellow); }
+.contact .eyebrow { color: var(--paper); }
 .contact h2 { margin-top: 14px; font-size: clamp(38px, 5vw, 76px); line-height: .98; letter-spacing: -.04em; }
 .contact .marker { white-space: nowrap; }
 .contact .lead { max-width: 460px; margin-top: 26px; font-size: 18px; font-weight: 400; }
