@@ -651,3 +651,44 @@ html[data-motion="paused"] .rep-photo:hover .rep-zoom{transform:none}
 .award-photo img{display:block;width:100%;height:auto;aspect-ratio:850/568;object-fit:contain;border:1.5px solid var(--p2-ink);border-radius:13px;box-shadow:4px 5px 0 var(--p2-ink);background:var(--p2-paper)}
 .award-photo figcaption{margin-top:12px;font:500 .75rem/1.4 var(--body);color:var(--p2-ink)}
 @media(min-width:701px){.award-editorial{grid-template-areas:"head photo" "copy photo";grid-template-columns:minmax(0,.95fr) minmax(0,1fr);gap:22px 35px}.award-heading{grid-area:head}.award-photo{grid-area:photo;align-self:center;margin:0 6px 8px 0}.award-copy{grid-area:copy}}
+
+/* Sprint 5.4 — educação gastronômica, provas editoriais compactas. */
+.story-dream{font:800 clamp(1.45rem,6vw,2rem)/1.16 var(--display);letter-spacing:-.035em;max-width:25ch;margin:6px 0;color:var(--p2-ink)}
+.story-education{margin-top:31px;padding:23px 18px 20px;background:var(--p2-paper);border:1.5px solid var(--p2-ink);border-radius:15px;box-shadow:3px 4px 0 var(--p2-ink)}
+.story-education .eyebrow{color:var(--p2-red);font-size:.72rem}
+.story-education h3{font:800 clamp(1.95rem,8vw,3.1rem)/1.04 var(--display);letter-spacing:-.04em;margin-top:12px;max-width:22ch}
+.story-education h3 span{color:var(--p2-red)}
+.story-education>p:not(.eyebrow){font:400 1rem/1.55 var(--body);margin-top:13px;max-width:58ch}
+.education-lines{display:grid;gap:0;margin-top:19px}
+.education-lines>div{border-top:1px solid #ac9787;padding:13px 0 9px;display:grid;gap:4px;min-width:0}
+.education-lines span{font:700 .73rem/1.4 var(--body);letter-spacing:.035em;text-transform:uppercase}
+.education-lines strong{font:800 1.23rem/1.2 var(--display);letter-spacing:-.025em}
+.education-lines small{font:400 .83rem/1.4 var(--body)}
+.story-events,.story-press{padding-block:clamp(39px,8vw,74px)}
+.story-events{background:var(--p2-paper);color:var(--p2-ink)}
+.story-events .eyebrow{color:var(--p2-red)}
+.story-events h2,.story-press h2{font:800 clamp(2.45rem,9.8vw,4.3rem)/.99 var(--display);letter-spacing:-.045em;max-width:17ch;margin-top:12px;text-wrap:balance}
+.story-events h2 span{color:var(--p2-red)}
+.story-section-lead{font:400 1rem/1.55 var(--body);max-width:56ch;margin-top:15px}
+.event-notes{margin-top:24px;display:grid;gap:0}
+.event-notes li{border-top:1px solid #b9a696;padding:16px 0 14px;min-width:0}
+.event-date{display:inline-block;background:var(--p2-yellow);border-radius:5px;padding:4px 7px;font:700 .72rem/1.4 var(--body)}
+.event-notes li:nth-child(2) .event-date{background:var(--p2-pink)}
+.event-notes h3{font:800 1.3rem/1.15 var(--display);letter-spacing:-.02em;margin-top:10px}
+.event-notes p{font:400 .93rem/1.5 var(--body);margin-top:7px;max-width:45ch}
+.event-notes a{display:inline-flex;align-items:center;gap:7px;min-height:44px;font:700 .82rem/1.4 var(--body);color:var(--p2-red);text-decoration:underline;text-underline-offset:3px}
+.event-notes svg,.press-notes svg{width:18px;height:18px;flex:none}
+.award-copy p+p{margin-top:12px}
+.story-press{background:var(--p2-ink);color:var(--p2-paper)}
+.story-press .eyebrow{color:var(--p2-yellow)}
+.story-press h2 span{color:var(--p2-pink)}
+.press-notes{margin-top:23px;border-top:1px solid #8e7569}
+.press-notes li{border-bottom:1px solid #8e7569}
+.press-notes a{display:flex;align-items:center;justify-content:space-between;gap:13px;min-height:64px;padding:13px 0;color:var(--p2-paper);text-decoration:none}
+.press-notes a span{display:grid;gap:5px;min-width:0}
+.press-notes small{color:var(--p2-yellow);font:600 .72rem/1.4 var(--body)}
+.press-notes strong{font:700 1rem/1.35 var(--display)}
+.press-notes svg{color:var(--p2-pink)}
+.press-notes a:hover strong{text-decoration:underline;text-underline-offset:3px}
+.story-press a:focus-visible{outline-color:var(--p2-yellow)}
+@media(min-width:701px){.story-education{padding:30px 28px}.education-lines{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.event-notes{grid-template-columns:repeat(3,minmax(0,1fr));gap:23px}.press-notes{max-width:830px}}
