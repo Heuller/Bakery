@@ -56,7 +56,7 @@ with sync_playwright() as p:
             results.append({"width":width,"source":"service-scope-close","service":service_id,"checks":{"closed":service.locator("details").get_attribute("open") is None}})
             service.locator(".service-cta").click()
             results.append({"width":width,"source":"service-cta","service":service_id,"checks":{"target":urlsplit(page.url).fragment=="contato","goal":page.locator(f'button.goal[data-goal="{goal_key}"]').get_attribute("aria-pressed")=="true"}})
-        for goal in ["consultoria","treinamento","aula"]:
+        for goal in ["consultoria","treinamento","aula","geral"]:
             page.locator(f'button.goal[data-goal="{goal}"]').click()
             link=urlsplit(page.locator("#wa-go").get_attribute("href"))
             msg=page.locator("#preview").inner_text()
@@ -107,8 +107,10 @@ with sync_playwright() as p:
         results.append({"width":width,"source":"award-photo","checks":{"visible":award_photo.is_visible(),"original_dimensions":award_photo.evaluate("(i)=>i.naturalWidth===850 && i.naturalHeight===568"),"uncropped":award_photo.evaluate("(i)=>getComputedStyle(i).objectFit")== "contain","within_viewport":award_photo.evaluate("(i)=>{const r=i.getBoundingClientRect();return r.left>=0 && r.right<=innerWidth}")}})
 
         results.append({"width":width,"source":"story-award","checks":{"visible":award.is_visible(),"scope":"desafio dedicado à confeitaria peruana" in award.inner_text(),"recipe":award.locator(".award-links a").first.get_attribute("href")=="https://receitas.globo.com/receitas-da-tv/que-seja-doce/releitura-de-suspiro-limeno-gnt.ghtml","episode":award.locator(".award-links a").nth(1).get_attribute("href")=="https://globoplay.globo.com/v/10545137/"}})
+        method=page.locator("#metodo")
+        results.append({"width":width,"source":"method","checks":{"four_steps":method.locator(".method-steps .step").count()==4,"teaching_principle":method.locator(".method-principle").is_visible(),"autonomy":"autonomia" in method.inner_text().lower(),"general_goal":page.locator('button.goal[data-goal="geral"]').count()==1}})
         award.locator(".story-contact").click()
-        results.append({"width":width,"source":"story-contact","checks":{"anchor":urlsplit(page.url).fragment=="contato","general_message":page.locator("#preview").inner_text()=="Olá, Gabi! Vi o seu site e gostaria de conversar.","whatsapp_text":parse_qs(urlsplit(page.locator("#wa-go").get_attribute("href")).query).get("text",[""])[0]=="Olá, Gabi! Vi o seu site e gostaria de conversar."}})
+        results.append({"width":width,"source":"story-contact","checks":{"anchor":urlsplit(page.url).fragment=="contato","general_selected":page.locator('button.goal[data-goal="geral"]').get_attribute("aria-pressed")=="true","general_message":page.locator("#preview").inner_text()=="Olá, Gabi! Vi o seu site e gostaria de conversar.","whatsapp_text":parse_qs(urlsplit(page.locator("#wa-go").get_attribute("href")).query).get("text",[""])[0]=="Olá, Gabi! Vi o seu site e gostaria de conversar."}})
         ctx.close()
     # Validação de movimento automático real em perfil desktop padrão.
     ctx=browser.new_context(viewport={"width":1440,"height":900},reduced_motion="no-preference")
