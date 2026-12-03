@@ -142,3 +142,25 @@ document.querySelectorAll(".nav-mobile nav a").forEach(a=>a.addEventListener("cl
  }
  section.querySelector(".rep-tools").hidden=false;render();
 })();
+
+/* Sprint 5.5 — YouTube sob demanda, sem autoplay até solicitação do visitante. */
+(() => {
+ const stage=document.querySelector(".press-video-stage"),link=stage?.querySelector(".press-video-play");
+ if(!stage||!link)return;
+ const thumb=link.querySelector("img");
+ const hideBroken=()=>{thumb.hidden=true;thumb.style.display="none"};
+ if(thumb.complete&&!thumb.naturalWidth)hideBroken();
+ else thumb.addEventListener("error",hideBroken,{once:true});
+ link.addEventListener("click",event=>{
+  if(event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+  event.preventDefault();
+  const frame=document.createElement("iframe");
+  frame.title="Salada de repolho com Chef Gabriela Salomão — Delícias da Eleni";
+  frame.src="https://www.youtube-nocookie.com/embed/T6x08TVA53w?autoplay=1&playsinline=1&rel=0";
+  frame.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";
+  frame.allowFullscreen=true;
+  frame.referrerPolicy="strict-origin-when-cross-origin";
+  stage.replaceChildren(frame);
+  frame.focus();
+ },{once:false});
+})();
