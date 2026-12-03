@@ -34,3 +34,6 @@ Estas são áreas de conhecimento razoavelmente sustentadas pelo escopo das aula
 5. Manter a galeria Da minha bancada como produções próprias de Gabriela. Apenas o Repertório técnico / O que sai da bancada contém produções dela e dos alunos, sem atribuição individual conhecida.
 6. Nomenclatura corrigida pelo responsável: croissant (sem atribuição de sabor), pain au chocolat, pão de milho (arquivo histórico pao-barca.webp).
 7. A documentação é interna ao fluxo editorial, mas o acesso ao repositório segue suas permissões atuais. Não adicionar o arquivo à navegação do site nem expor como currículo público.
+
+## Complemento de 03/12/2026 — perfil profissional
+O responsável forneceu capturas de um perfil do LinkedIn reproduzido pelo Social Fetch com nome profissional completo, dez experiências e quatro formações. Ver [TRAJETORIA-LINKEDIN.md](TRAJETORIA-LINKEDIN.md). Tratar os dados como evidências autodeclaradas e provisórias; confirmar especialmente a situação das pós-graduações. Não alterar a narrativa pública antes da pesquisa documental do Antigravity e de revisão editorial.
