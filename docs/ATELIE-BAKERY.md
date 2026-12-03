@@ -65,3 +65,6 @@ Responsável aprovou visualmente a nova apresentação dos serviços e esclarece
 
 ## Sprint 3.3 — delimitação da autoria
 O responsável esclareceu que somente a seção Repertório técnico / O que sai da bancada reúne produções da Gabriela e dos alunos; a seção anterior Da minha bancada / O que eu faço também ensina apresenta apenas produções próprias de Gabriela. Esta decisão substitui a atribuição coletiva abrangente da Sprint 3.2. Restaurados título, kicker e texto originais da primeira seção; mantida a atribuição coletiva exclusivamente no repertório técnico, sem identificação individual de autoria. Sem alteração visual, de imagens ou de produção. Base eb5fbcd8860c046502c9e3bd9c9b1887ecf49e35.
+
+## Sprint 3.4 — voz editorial
+Responsável preferiu “O que a gente faz também ensina.” como título da seção Da minha bancada, por sua voz mais acolhedora e coletiva. A autoria das produções desta seção continua exclusivamente da Gabriela; o título não constitui atribuição a alunos. Somente Repertório técnico / O que sai da bancada explicita produções de Gabriela e de seus alunos, sem autoria individual identificada. Mantidos subtítulo, fotos, serviços, layout e produção. Base 55e8521d9de1dcbfefae334cfac836cbd4eb8bfd. Próximo gate: auditoria e homologação da Sprint 3; depois, merge/publicação mediante autorização e Sprint 4 dedicada ao repertório técnico.
