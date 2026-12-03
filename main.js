@@ -37,7 +37,7 @@ show("consultoria");
 
 /* Preferência global persistente; controle único no rodapé. */
 (() => {
- const root=document.documentElement,hero=document.querySelector(".hero-exp-ab");
+ const root=document.documentElement,hero=document.querySelector(".pop-bench");
  const layers=[...hero.querySelectorAll(".hero-slide")],video=hero.querySelector(".hero-video"),source=video.querySelector("source");
  const control=document.querySelector(".site-motion-toggle"),label=control.querySelector("span");
  const preference=matchMedia("(prefers-reduced-motion: reduce)");
@@ -45,7 +45,7 @@ show("consultoria");
  let saved=null;try{saved=localStorage.getItem("bakery-motion")}catch{}
  let paused=preference.matches||saved==="paused",visible=false,videoVisible=false,loaded=false,active=0,index=0,timer=0,busy=false,revision=0,videoRequest=0;
  const allowed=()=>loaded&&visible&&!document.hidden&&!paused;
- const videoAllowed=()=>allowed()&&videoVisible;
+ const videoAllowed=()=>loaded&&videoVisible&&!document.hidden&&!paused;
  const schedule=()=>{clearTimeout(timer);if(allowed()&&!busy)timer=setTimeout(next,5500)};
  const syncVideo=()=>{
   const request=++videoRequest;
@@ -92,9 +92,12 @@ show("consultoria");
  control.addEventListener("click",()=>{paused=!paused;saved=paused?"paused":"running";try{localStorage.setItem("bakery-motion",saved)}catch{}sync()});
  preference.addEventListener("change",e=>{paused=e.matches||saved==="paused";sync()});
  document.addEventListener("visibilitychange",sync);
- new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync()},{threshold:.1}).observe(hero.querySelector(".hero-visual"));
+ new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync()},{threshold:.1}).observe(hero.querySelector(".hero-result"));
  new IntersectionObserver(entries=>{videoVisible=entries[0].isIntersecting;syncVideo()},{threshold:.15}).observe(hero.querySelector(".hero-process"));
  const ready=()=>{loaded=true;sync()};
  if(document.readyState==="complete")ready();else window.addEventListener("load",ready,{once:true});
  sync();
 })();
+
+/* Fechar o menu móvel quando o visitante escolher um destino. */
+document.querySelectorAll(".nav-mobile nav a").forEach(a=>a.addEventListener("click",()=>a.closest("details").removeAttribute("open")));

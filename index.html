@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Gabriela Salomão · Um Gole de Gabi · Consultoria de cozinha, treinamento e aulas</title>
 <meta name="description" content="Gabriela Salomão, confeiteira, padeira e professora do SENAC. Consultoria de cozinha para restaurantes e cafeterias, treinamento para equipes de cozinha e aulas particulares de panificação e confeitaria.">
-<meta name="theme-color" content="#F9F5EE">
+<meta name="theme-color" content="#FFF7EA">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="Um Gole de Gabi · Gabriela Salomão">
@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Sans:opsz,wght@9..40,400..700&family=Space+Grotesk:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="pop-editorial">
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <a class="skip skip-motion" href="#controle-movimento" hidden>Ir ao controle de movimento</a>
 
@@ -48,6 +48,7 @@
         <a href="#treinamento">Treinamento</a>
         <a href="#aulas">Aulas particulares</a>
         <a href="#sobre">Sobre</a>
+        <a class="pop-menu-contact" href="#contato">Vamos conversar <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </nav>
     </details>
   </div>
@@ -55,49 +56,58 @@
 
 <main id="conteudo">
 
-<!-- HERO — Oficina criativa -->
-<section class="hero hero-exp-ab" id="topo" aria-labelledby="hero-title">
-  <div class="wrap">
-    <div class="hero-grid">
-      <div class="hero-intro">
-        <p class="hero-kicker">Panificação · Confeitaria · Ensino</p><svg class="hero-doodle hero-doodle-whisk" viewBox="0 0 85 80" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M34 43L15 66q-3 5 2 8t8-2l19-24M34 43C16 25 28 6 45 7s30 14 25 29q-5 17-26 12zM39 44C31 25 41 9 49 8M43 46C52 41 70 21 58 10"/></g></svg>
-        <h1 id="hero-title">Pão e doce que a sua equipe <span class="hero-emphasis">sabe fazer.<svg class="hero-inkline" viewBox="0 0 240 15" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 10 Q114 1 236 8 M72 13 Q133 8 202 9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span></h1>
-      </div>
-      <div class="hero-visual" aria-label="A profissional, o processo e o resultado">
-        <figure class="hero-frame hero-portrait">
-          <img src="assets/img/gabi-rosquinhas.webp" width="900" height="1125" fetchpriority="high" decoding="async" alt="Gabriela, de dólmã do SENAC e touca, sorrindo com duas rosquinhas diante dos olhos">
-          <svg class="hero-doodle hero-doodle-hat" viewBox="0 0 85 80" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 46V28C8 29 6 12 18 10q6-2 10 3C31 1 47 1 51 13q10-8 19 2c6 9 1 18-10 18v13zM21 39h38M32 29v7M47 28v8"/></g></svg><figcaption>A profissional</figcaption>
-        </figure>
-        <figure class="hero-frame hero-result">
+<!-- HERO — P2 Pop editorial, mobile first -->
+<section class="hero pop-hero" id="topo" aria-labelledby="hero-title">
+ <div class="wrap pop-wrap">
+  <div class="pop-grid">
+   <div class="pop-intro">
+    <p class="pop-kicker"><svg aria-hidden="true"><use href="#i-spark"/></svg> Panificação · Confeitaria · Ensino</p>
+    <h1 id="hero-title">Pão e doce que a sua equipe <span class="pop-emphasis">sabe fazer.</span></h1>
+   </div>
+   <div class="pop-portrait-area">
+    <figure class="pop-portrait hero-portrait">
+      <div class="pop-arch"><img src="assets/img/gabi-rosquinhas.webp" width="900" height="1125" fetchpriority="high" decoding="async" alt="Gabriela, de dólmã do SENAC e touca, sorrindo com duas rosquinhas diante dos olhos"></div>
+      <figcaption><span>Prazer, sou a Gabi!</span><span>Docente SENAC</span></figcaption>
+    </figure>
+   </div>
+   <div class="pop-details">
+    <p class="pop-lead">Sou a Gabi: confeiteira, padeira e professora de Panificação e de Confeitaria no SENAC. Crio receitas para restaurantes e cafeterias, treino equipes de cozinha e dou aulas particulares para quem quer aprender direito.</p>
+    <div class="pop-actions">
+      <a class="hero-primary" href="#contato" data-goal="consultoria">Levar para a minha cozinha <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="hero-secondary" href="#aulas">Quero aprender com a Gabi <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+   </div>
+  </div>
+  <ul class="pop-credentials" aria-label="Formação e trajetória">
+   <li class="pop-award"><span>Que Seja Doce · GNT, 2022</span><strong>Vencedora do desafio peruano</strong></li>
+   <li><span>Docência</span><strong>SENAC</strong></li>
+   <li><span>Formação</span><strong>Le Cordon Bleu · Peru</strong></li>
+  </ul>
+ </div>
+</section>
+<div class="hero-craft-strip" role="group" aria-label="Panificação, confeitaria, fermentação, laminação e criatividade"><div class="craft-track" aria-hidden="true"><div class="craft-group"><span>PANIFICAÇÃO</span><svg class="craft-icon" viewBox="0 0 85 80" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 46V28C8 29 6 12 18 10q6-2 10 3C31 1 47 1 51 13q10-8 19 2c6 9 1 18-10 18v13zM21 39h38M32 29v7M47 28v8"/></g></svg><span>CONFEITARIA</span><svg class="craft-icon" viewBox="0 0 85 80" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M40 48L17 69q-3 4 1 7t7-1l23-22M40 48C26 36 24 20 38 10c12-10 28-5 33 6 7 14-6 34-23 37zM43 48C35 31 39 17 53 7M46 49C60 39 67 24 64 12"/></g></svg><span>FERMENTAÇÃO</span><svg class="craft-icon" viewBox="0 0 85 80" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 45l-8 7q-4 5 1 8l8-7M17 38L52 10q4-3 8 1l10 12q3 4-1 8L34 59q-4 3-8-1L16 46q-3-4 1-8zM67 14l9-7q4-3 7 1l-9 8M23 34l13 16M48 14l13 16"/></g></svg><span>LAMINAÇÃO</span><svg class="craft-icon" viewBox="0 0 85 80" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 35q-5-8 3-13q-3-12 10-13q6-8 15 0q12-5 17 5q13 2 11 14q8 4 2 13H13zM15 41l7 28h40l8-28M27 47l3 16M42 47v16M56 47l-3 16"/></g></svg><span>CRIATIVIDADE</span><span class="craft-star">✳</span></div><div class="craft-group"><span>PANIFICAÇÃO</span><svg class="craft-icon" viewBox="0 0 85 80" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 46V28C8 29 6 12 18 10q6-2 10 3C31 1 47 1 51 13q10-8 19 2c6 9 1 18-10 18v13zM21 39h38M32 29v7M47 28v8"/></g></svg><span>CONFEITARIA</span><svg class="craft-icon" viewBox="0 0 85 80" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M40 48L17 69q-3 4 1 7t7-1l23-22M40 48C26 36 24 20 38 10c12-10 28-5 33 6 7 14-6 34-23 37zM43 48C35 31 39 17 53 7M46 49C60 39 67 24 64 12"/></g></svg><span>FERMENTAÇÃO</span><svg class="craft-icon" viewBox="0 0 85 80" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 45l-8 7q-4 5 1 8l8-7M17 38L52 10q4-3 8 1l10 12q3 4-1 8L34 59q-4 3-8-1L16 46q-3-4 1-8zM67 14l9-7q4-3 7 1l-9 8M23 34l13 16M48 14l13 16"/></g></svg><span>LAMINAÇÃO</span><svg class="craft-icon" viewBox="0 0 85 80" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 35q-5-8 3-13q-3-12 10-13q6-8 15 0q12-5 17 5q13 2 11 14q8 4 2 13H13zM15 41l7 28h40l8-28M27 47l3 16M42 47v16M56 47l-3 16"/></g></svg><span>CRIATIVIDADE</span><span class="craft-star">✳</span></div></div></div>
+<section class="pop-bench" id="da-bancada" aria-labelledby="pop-bench-title">
+ <div class="wrap pop-wrap">
+  <p class="pop-section-kicker">Da minha bancada</p>
+  <h2 id="pop-bench-title">O que eu faço<br>também <em>ensina.</em></h2>
+  <p class="pop-bench-lead">O resultado e o processo, lado a lado com a técnica que compartilho nas aulas e consultorias.</p>
+  <div class="pop-bench-grid">
+   <figure class="hero-frame hero-result">
           <div class="hero-media-stack hero-gallery">
-            <img class="hero-slide is-active" src="assets/img/torta-frutas.webp" width="900" height="1125" decoding="async" alt="Torta com morangos, cerejas e mirtilos em prato rosa">
-            <img class="hero-slide" src="assets/img/torta-frutas.webp" width="900" height="1125" decoding="async" alt="" aria-hidden="true">
+            <img class="hero-slide is-active" src="assets/img/torta-frutas.webp" width="900" height="1125" loading="lazy" decoding="async" alt="Torta com morangos, cerejas e mirtilos em prato rosa">
+            <img class="hero-slide" src="assets/img/torta-frutas.webp" width="900" height="1125" loading="lazy" decoding="async" alt="" aria-hidden="true">
           </div>
-          <figcaption>O resultado</figcaption>
+          <figcaption><span class="pop-caption-n">01</span><span><strong>O resultado</strong><small>Receitas que saem da bancada.</small></span></figcaption>
         </figure>
-        <figure class="hero-frame hero-process">
+   <figure class="hero-frame hero-process">
           <div class="hero-media-stack">
-            <img src="assets/video/mise-en-place.jpg" width="540" height="960" decoding="async" alt="Bancada com laranjas e utensílios durante o preparo">
+            <img src="assets/video/mise-en-place.jpg" width="540" height="960" loading="lazy" decoding="async" alt="Bancada com laranjas e utensílios durante o preparo">
             <video class="hero-video" muted loop playsinline preload="none" poster="assets/video/mise-en-place.jpg" aria-hidden="true" tabindex="-1"><source data-src="assets/video/mise-en-place.mp4" type="video/mp4"></video>
           </div>
-          <figcaption>O processo</figcaption>
+          <figcaption><span class="pop-caption-n">02</span><span><strong>O processo</strong><small>Um instante da prática de cozinha.</small></span></figcaption>
         </figure>
-      </div>
-      <div class="hero-details">
-        <p class="hero-lead">Sou a Gabi: confeiteira, padeira e professora de Panificação e de Confeitaria no SENAC. Crio receitas para restaurantes e cafeterias, treino equipes de cozinha e dou aulas particulares para quem quer aprender direito.</p>
-        <div class="hero-actions">
-          <a class="hero-primary" href="#contato" data-goal="consultoria">Levar para a minha cozinha <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          <a class="hero-secondary" href="#aulas">Quero aprender com a Gabi <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        </div>
-      </div>
-    </div>
-    <ul class="hero-credentials" aria-label="Formação e trajetória">
-      <li><span>Docência</span><strong>SENAC</strong></li>
-      <li><span>Que Seja Doce · GNT, 2022</span><strong>Vencedora do desafio peruano</strong></li>
-      <li><span>Formação</span><strong>Le Cordon Bleu · Peru</strong></li>
-    </ul>
-<div class="hero-craft-strip" aria-label="Panificação, confeitaria, fermentação, laminação e criatividade"><div class="craft-track" aria-hidden="true"><div class="craft-group"><span>PANIFICAÇÃO</span><svg class="craft-icon" viewBox="0 0 85 80" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 46V28C8 29 6 12 18 10q6-2 10 3C31 1 47 1 51 13q10-8 19 2c6 9 1 18-10 18v13zM21 39h38M32 29v7M47 28v8"/></g></svg><span>CONFEITARIA</span><svg class="craft-icon" viewBox="0 0 85 80" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M34 43L15 66q-3 5 2 8t8-2l19-24M34 43C16 25 28 6 45 7s30 14 25 29q-5 17-26 12zM39 44C31 25 41 9 49 8M43 46C52 41 70 21 58 10"/></g></svg><span>FERMENTAÇÃO</span><svg class="craft-icon" viewBox="0 0 85 80" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 45l-8 7q-4 5 1 8l8-7M17 38L52 10q4-3 8 1l10 12q3 4-1 8L34 59q-4 3-8-1L16 46q-3-4 1-8zM67 14l9-7q4-3 7 1l-9 8M23 34l13 16M48 14l13 16"/></g></svg><span>LAMINAÇÃO</span><svg class="craft-icon" viewBox="0 0 85 80" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 35q-5-8 3-13q-3-12 10-13q6-8 15 0q12-5 17 5q13 2 11 14q8 4 2 13H13zM15 41l7 28h40l8-28M27 47l3 16M42 47v16M56 47l-3 16"/></g></svg><span>CRIATIVIDADE</span><span class="craft-star">✳</span></div><div class="craft-group"><span>PANIFICAÇÃO</span><svg class="craft-icon" viewBox="0 0 85 80" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 46V28C8 29 6 12 18 10q6-2 10 3C31 1 47 1 51 13q10-8 19 2c6 9 1 18-10 18v13zM21 39h38M32 29v7M47 28v8"/></g></svg><span>CONFEITARIA</span><svg class="craft-icon" viewBox="0 0 85 80" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M34 43L15 66q-3 5 2 8t8-2l19-24M34 43C16 25 28 6 45 7s30 14 25 29q-5 17-26 12zM39 44C31 25 41 9 49 8M43 46C52 41 70 21 58 10"/></g></svg><span>FERMENTAÇÃO</span><svg class="craft-icon" viewBox="0 0 85 80" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 45l-8 7q-4 5 1 8l8-7M17 38L52 10q4-3 8 1l10 12q3 4-1 8L34 59q-4 3-8-1L16 46q-3-4 1-8zM67 14l9-7q4-3 7 1l-9 8M23 34l13 16M48 14l13 16"/></g></svg><span>LAMINAÇÃO</span><svg class="craft-icon" viewBox="0 0 85 80" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 35q-5-8 3-13q-3-12 10-13q6-8 15 0q12-5 17 5q13 2 11 14q8 4 2 13H13zM15 41l7 28h40l8-28M27 47l3 16M42 47v16M56 47l-3 16"/></g></svg><span>CRIATIVIDADE</span><span class="craft-star">✳</span></div></div></div>
   </div>
+ </div>
 </section>
 
 <!-- SERVIÇOS -->
