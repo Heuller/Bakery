@@ -35,3 +35,6 @@ Run 47110095464 aprovado; Vercel preview READY em 29528f4, usuário autorizou pr
 
 ## Sprint 2 — Hero Oficina Criativa (candidato)
 Escopo: primeira dobra e faixa imediatamente seguinte; demais seções/cabeçalho preservados. Grade azul com título original, retrato de rosquinhas e fotos reais de croissant-miolo e massa-esticada, com legendas. Texto e dois CTAs originais preservados; mobile ordena título, mosaico, descrição e ações para mostrar a profissional cedo. Faixa animada substituída por credenciais estáticas, vitória qualificada como desafio peruano com base nas fontes fornecidas, sem uso de fotos do programa nesta sprint. Sem mudança de JS ou novas dependências. Dimensões e crops provisórios até inspeção. Testes adicionados: título, três imagens carregadas, presença do retrato acima da dobra em 390, CTA secundário e primário. Validar contraste, foco, reflow, fontes, CLS, diferenças fora do escopo. Não publicar em produção.
+
+## Sprint 2.1 — experimento Composição cinética
+Base 863e9ff822f899c8359e826dd0cf9a45f083918f. Prévia isolada: colagem fotográfica, molduras inclinadas, papel rosa e entrada escalonada única com microinterações. Sem rotação contínua, sem vídeo, sem novos ativos. Preserva conteúdo, navegação, fotos e demais seções. Respeita movimento reduzido. Sem publicação em produção. Aprovação visual e auditoria pendentes.

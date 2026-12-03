@@ -287,3 +287,18 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .ticker { overflow-x: auto; }
   .ticker-track span[aria-hidden="true"] { display: none; }
 }
+
+/* Sprint 2.1 — composição cinética */
+.hero-exp-c .hero-visual{position:relative;isolation:isolate;gap:15px;padding:10px 13px 15px 14px}
+.hero-exp-c .hero-visual::before{content:"";position:absolute;inset:8% 4% 5% 6%;background:var(--oc-pink);transform:rotate(-5deg);z-index:-1}
+.hero-exp-c .hero-frame{border:4px solid var(--oc-paper);box-shadow:0 6px 16px #27211e23;--tilt:0deg;--shift:0px;transform:translateY(var(--shift)) rotate(var(--tilt));animation:oc-card-in .85s both;transition:transform .28s ease}
+.hero-exp-c .hero-portrait{--tilt:-2deg;--shift:0px;z-index:2}
+.hero-exp-c .hero-result{--tilt:3deg;--shift:-5px;animation-delay:.14s}
+.hero-exp-c .hero-process{--tilt:-2deg;--shift:5px;animation-delay:.28s}
+.hero-exp-c .hero-frame:hover{transform:translateY(calc(var(--shift) - 4px)) rotate(0deg);z-index:3;animation:none}
+.hero-exp-c .hero-actions svg{transition:transform .2s ease}
+.hero-exp-c .hero-actions a:hover svg,.hero-exp-c .hero-actions a:focus-visible svg{transform:translateX(3px)}
+@keyframes oc-card-in{from{transform:translateY(calc(var(--shift) + 12px)) rotate(0deg)}to{transform:translateY(var(--shift)) rotate(var(--tilt))}}
+@media(min-width:901px){.hero-exp-c .hero-intro{border-radius:0 40% 0 0/0 16% 0 0}.hero-exp-c .hero-details{border-radius:0 0 20% 0/0 0 12% 0}}
+@media(max-width:520px){.hero-exp-c .hero-visual{padding:7px;gap:8px}.hero-exp-c .hero-frame{border-width:2px}.hero-exp-c .hero-result{--tilt:1.5deg}.hero-exp-c .hero-portrait,.hero-exp-c .hero-process{--tilt:-1deg}}
+@media(prefers-reduced-motion:reduce){.hero-exp-c .hero-frame{animation:none!important;transition:none;transform:none}.hero-exp-c .hero-actions svg{transition:none}}
