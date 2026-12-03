@@ -115,14 +115,14 @@ document.querySelectorAll(".nav-mobile nav a").forEach(a=>a.addEventListener("cl
  let category="todos",expanded=false,current=0,visible=[],returnFocus=null;
  const render=()=>{
   const matches=cards.filter(card=>category==="todos"||card.dataset.category===category);
-  visible=category==="todos"&&!expanded?matches.slice(0,4):matches;
+  visible=category==="todos"&&!expanded?matches.slice(0,8):matches;
   cards.forEach(card=>card.hidden=!visible.includes(card));
   filters.forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.filter===category)));
   count.textContent=visible.length===matches.length?matches.length+" produções":visible.length+" de "+matches.length+" produções";
-  more.hidden=category!=="todos"||expanded||matches.length<=4;
+  more.hidden=category!=="todos"||expanded||matches.length<=8;
  };
  filters.forEach(button=>button.addEventListener("click",()=>{category=button.dataset.filter;expanded=false;render()}));
- more.addEventListener("click",()=>{expanded=true;render();visible[4]?.querySelector("a").focus()});
+ more.addEventListener("click",()=>{expanded=true;render();visible[8]?.querySelector("a").focus()});
  const updateDialog=()=>{
   const card=visible[current],img=card.querySelector("img");
   full.src=card.querySelector("a").href;full.alt=img.alt;
