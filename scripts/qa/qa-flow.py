@@ -27,6 +27,7 @@ with sync_playwright() as p:
         portrait=page.locator(".hero-portrait img")
         portrait.wait_for(state="visible")
         portrait.evaluate("(i)=>i.decode()")
+        results.append({"width":width,"source":"pop-introduction","checks":{"no_portrait_caption":page.locator(".pop-portrait figcaption").count()==0,"greeting":page.locator(".pop-greeting").inner_text()=="Prazer, sou a Gabi!","no_repeated_greeting":not page.locator(".pop-lead").inner_text().startswith("Sou a Gabi"),"visible":page.locator(".pop-greeting").is_visible()}})
         box=portrait.bounding_box()
         results.append({"width":width,"source":"pop-hero","checks":{"title":page.locator("#hero-title").is_visible(),"single_portrait":page.locator(".hero img").count()==1,"portrait_loaded":portrait.evaluate("(i)=>i.complete&&i.naturalWidth>0"),"portrait_in_first_view":bool(box and box["y"]<height and min(box["y"]+box["height"],height)-max(box["y"],0)>=100),"portrait_width":bool(box and (width>=700 or box["width"]>=width*.75)),"secondary_target":page.locator(".hero-secondary").get_attribute("href")=="#aulas","primary_target":page.locator(".hero-primary").get_attribute("href")=="#contato"}})
         page.locator(".hero-process").scroll_into_view_if_needed()
