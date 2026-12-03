@@ -337,3 +337,13 @@ html[data-motion="paused"] .craft-group+ .craft-group{display:none}
 html[data-motion="paused"] .hero-actions a:hover svg,html[data-motion="paused"] .hero-actions a:focus-visible svg{transform:none}
 @media(max-width:520px){.hero-doodle-whisk{right:7px;top:7px;width:25px}.hero-doodle-hat{right:6px;top:6px;width:28px}.craft-group{gap:14px}.craft-icon{width:23px;height:23px}.hero-exp-ab .hero-credentials{padding-block:14px 20px}}
 @media(prefers-reduced-motion:reduce){.hero-inkline path,.hero-doodle g{animation:none!important;stroke-dashoffset:0}.hero-actions svg,.hero-gallery .hero-slide,.hero-media-stack .hero-video{transition:none!important}.craft-track{animation:none!important;transform:none;width:100%}.craft-group{white-space:normal;flex-wrap:wrap;justify-content:center;gap:8px 12px;flex:1}.craft-group+.craft-group{display:none}}
+
+/* A faixa só se move quando existe controle disponível. Sem JS, conteúdo estático legível. */
+.craft-track{animation:none;width:100%}
+.craft-group{white-space:normal;flex-wrap:wrap;justify-content:center;gap:8px 12px;flex:1}
+.craft-group+.craft-group{display:none}
+@media(prefers-reduced-motion:no-preference){
+ html[data-motion="running"] .craft-track{width:max-content;min-width:200%;animation:oc-craft 32s linear infinite}
+ html[data-motion="running"] .craft-group{white-space:nowrap;flex-wrap:nowrap;justify-content:space-around;gap:20px;flex:1 0 auto}
+ html[data-motion="running"] .craft-group+.craft-group{display:flex}
+}
