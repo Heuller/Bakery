@@ -32,3 +32,26 @@ document.querySelectorAll("a[data-goal]").forEach((a) =>
 );
 
 show("consultoria");
+
+/* Gallery and real bench video — pause and reduced-motion preference. */
+(() => {
+ const hero=document.querySelector(".hero");
+ const mq=matchMedia("(prefers-reduced-motion: reduce)");
+ const img=hero.querySelector(".hero-result img"),ui=hero.querySelector(".hero-gallery-ui");
+ const items=[["croissant-miolo.webp","Corte de croissant mostrando a laminação"],["croissant-listrado.webp","Croissant listrado"],["macaron-gatinhos.webp","Macarons decorados como gatinhos"],["torta-frutas.webp","Torta de frutas"]];
+ let index=0,timer=0,paused=mq.matches,visible=true,loaded=false;
+ const toggle=ui.querySelector(".hero-gallery-toggle"),count=ui.querySelector(".hero-gallery-count");
+ const step=async n=>{const next=(index+n+items.length)%items.length;const url="assets/img/"+items[next][0];const image=new Image();image.src=url;try{await image.decode()}catch{return}index=next;img.src=url;img.alt=items[next][1];count.textContent=(index+1)+" / "+items.length;};
+ const sync=()=>{clearInterval(timer);toggle.textContent=paused?"Retomar":"Pausar";toggle.setAttribute("aria-label",paused?"Retomar galeria":"Pausar galeria");if(!paused&&visible&&!document.hidden&&loaded)timer=setInterval(()=>step(1),4500)};
+ ui.hidden=false;
+ ui.querySelector(".hero-prev").onclick=()=>{paused=true;sync();step(-1)};
+ ui.querySelector(".hero-next").onclick=()=>{paused=true;sync();step(1)};
+ toggle.onclick=()=>{paused=!paused;sync()};
+ const v=hero.querySelector(".hero-video"),start=hero.querySelector(".hero-video-start");start.hidden=false;
+ const play=()=>{if(!v.querySelector("source").src){v.querySelector("source").src=v.querySelector("source").dataset.src;v.load()}v.hidden=false;start.hidden=true;v.play().catch(()=>{v.hidden=true;start.hidden=false})};
+ start.onclick=play;
+ const watch=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync();if(!visible)v.pause()},{threshold:.15});watch.observe(hero);
+ document.addEventListener("visibilitychange",()=>{sync();if(document.hidden)v.pause()});
+ mq.addEventListener("change",()=>{if(mq.matches){paused=true;v.pause()}sync()});
+ const ready=()=>{loaded=true;sync()};if(document.readyState==="complete")ready();else window.addEventListener("load",ready,{once:true});sync();
+})();

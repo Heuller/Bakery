@@ -287,3 +287,39 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .ticker { overflow-x: auto; }
   .ticker-track span[aria-hidden="true"] { display: none; }
 }
+
+/* Sprint 2.1 — experimentos isolados do hero */
+.hero .hero-frame [hidden],.hero [hidden]{display:none!important}
+.hero-actions svg{transition:transform .2s ease}
+.hero-actions a:hover svg,.hero-actions a:focus-visible svg{transform:translateX(3px)}
+.hero-result,.hero-process{isolation:isolate}
+.hero-gallery-ui{position:absolute;inset:auto 5px 42px;display:flex;align-items:center;justify-content:center;gap:4px;z-index:2;flex-wrap:wrap}
+.hero-gallery-ui button,.hero-ribbon-toggle{min-height:44px;border:1px solid var(--oc-blue);background:var(--oc-paper);color:var(--oc-blue);border-radius:3px;font:600 .75rem/1.15 var(--oc-body);padding:6px 8px}
+.hero-gallery-ui .hero-prev,.hero-gallery-ui .hero-next{font-size:1.3rem;min-width:36px;padding:3px 8px}
+.hero-gallery-count{font:600 .7rem var(--oc-body);background:var(--oc-blue);color:white;padding:5px;border-radius:3px}
+.hero-video{position:absolute;inset:0 0 35px;width:100%;height:calc(100% - 35px);object-fit:cover;background:#27211e;z-index:1}
+.hero-video-start{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);width:48px;height:48px;display:grid;place-items:center;border:1px solid var(--oc-blue);border-radius:50%;background:var(--oc-paper);color:var(--oc-blue);z-index:2}
+.hero-video-start svg{width:24px;height:24px}
+.hero-inkline{display:block;width:min(100%,7em);height:.24em;color:var(--oc-yellow);margin-top:4px;overflow:visible}
+.hero-inkline path{stroke-dasharray:1;stroke-dashoffset:0;animation:oc-draw 1.15s .2s both}
+@keyframes oc-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.hero-doodle{position:absolute;width:45px;height:45px;right:12px;top:12px;color:var(--oc-yellow);pointer-events:none;z-index:2}
+.hero-craft-strip{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;background:var(--oc-pink);padding:12px 18px;margin-bottom:18px;color:var(--oc-blue);font:500 .9rem/1.4 var(--oc-body);text-align:center}
+.hero-craft-strip svg{width:155px;height:30px;flex:none}
+.hero-ribbon{display:flex;align-items:center;gap:8px;background:var(--oc-yellow);color:var(--oc-ink);margin-top:14px;padding:5px 8px}
+.hero-ribbon-clip{flex:1;min-width:0;overflow:hidden}
+.hero-ribbon-track{width:max-content;display:flex;font:700 .8rem/1.3 var(--oc-body);letter-spacing:.04em}
+.hero-ribbon-track span{white-space:nowrap;padding-right:16px}
+.hero-ribbon.is-running .hero-ribbon-track{animation:oc-ticker 24s linear infinite}
+@keyframes oc-ticker{to{transform:translateX(-50%)}}
+.hero-ribbon:not(.is-running) .hero-ribbon-track{width:auto;display:block}
+.hero-ribbon:not(.is-running) .hero-ribbon-track span:first-child{white-space:normal}
+.hero-ribbon:not(.is-running) .hero-ribbon-track span:nth-child(2){display:none}
+@media(max-width:520px){.hero-gallery-ui{inset:auto 3px 32px;gap:2px}.hero-gallery-ui button{padding:4px 5px;font-size:.67rem;min-height:44px}.hero-gallery-ui .hero-prev,.hero-gallery-ui .hero-next{min-width:28px;font-size:1.1rem}.hero-gallery-count{display:none}.hero-video{bottom:30px;height:calc(100% - 30px)}.hero-doodle{width:30px;height:30px}.hero-craft-strip{gap:6px}.hero-ribbon-toggle{max-width:88px}.hero-ribbon-track{font-size:.73rem}}
+@media(prefers-reduced-motion:reduce){.hero-inkline path,.hero-ribbon-track{animation:none!important}.hero-actions svg{transition:none}.hero-ribbon.is-running .hero-ribbon-track{width:auto;display:block}.hero-ribbon.is-running .hero-ribbon-track span:first-child{white-space:normal}.hero-ribbon.is-running .hero-ribbon-track span:nth-child(2){display:none}}
+
+.hero-exp-a .hero-visual{gap:12px}
+.hero-exp-a .hero-portrait{border-radius:3px;box-shadow:0 6px 16px #27211e18}
+.hero-exp-a .hero-result{border:2px solid var(--oc-paper);box-shadow:5px 5px 0 var(--oc-pink),9px 9px 0 #e2d7c7;margin:0 9px 9px 0;border-radius:6px}
+.hero-exp-a .hero-process{border-radius:6px}
+@media(min-width:901px){.hero-exp-a .hero-portrait{transform:translateY(-6px)}}

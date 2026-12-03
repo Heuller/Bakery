@@ -29,6 +29,11 @@ with sync_playwright() as p:
         page.locator(".hero-visual img").evaluate_all("(images)=>Promise.all(images.map(i=>i.decode()))")
         box=portrait.bounding_box()
         results.append({"width":width,"source":"hero","checks":{"title":page.locator("#hero-title").is_visible(),"photos":page.locator(".hero-visual img").count()==3,"photos_loaded":page.locator(".hero-visual img").evaluate_all("(images)=>images.every(i=>i.complete && i.naturalWidth>0)"),"portrait_in_first_view":bool(box and box["y"]<height and min(box["y"]+box["height"],height)-max(box["y"],0)>=100),"secondary_target":page.locator(".hero-secondary").get_attribute("href")=="#aulas","primary_target":page.locator(".hero-primary").get_attribute("href")=="#contato"}})
+        ui=page.locator(".hero-gallery-ui")
+        results.append({"width":width,"source":"hero-motion","checks":{"reduced_motion_paused":ui.locator(".hero-gallery-toggle").inner_text()=="Retomar","video_start":page.locator(".hero-video-start").is_visible()}})
+        ui.locator(".hero-next").click()
+        page.wait_for_function("document.querySelector('.hero-result img').src.includes('croissant-listrado.webp')")
+        results.append({"width":width,"source":"hero-gallery","checks":{"next":ui.locator(".hero-gallery-count").inner_text()=="2 / 4"}})
         for goal in ["consultoria","treinamento","aula"]:
             page.locator(f'button.goal[data-goal="{goal}"]').click()
             link=urlsplit(page.locator("#wa-go").get_attribute("href"))

@@ -55,7 +55,7 @@
 <main id="conteudo">
 
 <!-- HERO — Oficina criativa -->
-<section class="hero" id="topo" aria-labelledby="hero-title">
+<section class="hero hero-exp-a" id="topo" aria-labelledby="hero-title">
   <div class="wrap">
     <div class="hero-grid">
       <div class="hero-intro">
@@ -69,11 +69,11 @@
         </figure>
         <figure class="hero-frame hero-result">
           <img src="assets/img/croissant-miolo.webp" width="900" height="1025" decoding="async" alt="Corte de um croissant mostrando as camadas e os alvéolos">
-          <figcaption>O resultado</figcaption>
+          <div class="hero-gallery-ui" hidden><button type="button" class="hero-prev" aria-label="Produção anterior">‹</button><span class="hero-gallery-count" aria-hidden="true">1 / 4</span><button type="button" class="hero-next" aria-label="Próxima produção">›</button><button type="button" class="hero-gallery-toggle" aria-label="Pausar galeria">Pausar</button></div><figcaption>O resultado</figcaption>
         </figure>
         <figure class="hero-frame hero-process">
           <img src="assets/img/massa-esticada.webp" width="900" height="1005" decoding="async" alt="Mãos abrindo uma massa fina e translúcida">
-          <figcaption>O processo</figcaption>
+          <video class="hero-video" controls muted playsinline preload="none" poster="assets/video/mise-en-place.jpg" aria-label="Vídeo de bancada: mise en place" hidden><source data-src="assets/video/mise-en-place.mp4" type="video/mp4"></video><button type="button" class="hero-video-start" hidden aria-label="Reproduzir vídeo de bancada"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l12-7z"/></svg></button><figcaption>O processo</figcaption>
         </figure>
       </div>
       <div class="hero-details">
