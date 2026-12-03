@@ -1,0 +1,28 @@
+"""Testa a jornada sem abrir WhatsApp nem enviar mensagens."""
+import json, os
+from pathlib import Path
+from urllib.parse import urlsplit, parse_qs
+from playwright.sync_api import sync_playwright
+url=os.getenv("QA_URL","http://127.0.0.1:4173/")
+out=Path("audit-results/flow.json")
+results=[]
+with sync_playwright() as p:
+    browser=p.chromium.launch()
+    for width,height in [(390,844),(1440,900)]:
+        ctx=browser.new_context(viewport={"width":width,"height":height},reduced_motion="reduce")
+        ctx.route("**/*",lambda r: r.continue_() if r.request.method in ("GET","HEAD") and urlsplit(r.request.url).netloc==urlsplit(url).netloc else r.abort())
+        page=ctx.new_page()
+        page.goto(url,wait_until="domcontentloaded")
+        page.wait_for_function("document.querySelector('#wa-go').href.includes('wa.me')")
+        for goal in ["consultoria","treinamento","aula"]:
+            page.locator(f'button.goal[data-goal="{goal}"]').click()
+            link=urlsplit(page.locator("#wa-go").get_attribute("href"))
+            msg=page.locator("#preview").inner_text()
+            checks={"selection":page.locator(f'button.goal[data-goal="{goal}"]').get_attribute("aria-pressed")=="true","one_selected":page.locator('button.goal[aria-pressed="true"]').count()==1,"destination":link.scheme=="https" and link.hostname=="wa.me" and link.path[1:].isdigit(),"message":parse_qs(link.query).get("text")==[msg] and bool(msg)}
+            results.append({"width":width,"goal":goal,"checks":checks})
+            page.locator(f'a[data-goal="{goal}"]').first.click()
+            results.append({"width":width,"goal":goal,"source":"service-link","checks":{"anchor":urlsplit(page.url).fragment=="contato","selection":page.locator(f'button.goal[data-goal="{goal}"]').get_attribute("aria-pressed")=="true"}})
+        ctx.close()
+    browser.close()
+out.write_text(json.dumps(results,indent=2))
+raise SystemExit(0 if all(all(r["checks"].values()) for r in results) else 1)

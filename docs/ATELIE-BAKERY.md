@@ -1,0 +1,20 @@
+# Bakery — Ateliê Web / Oficina criativa
+Revisão 0.1 · 03/12/2026 · base 059ec0aac2f41d7bdc24027c15dea26f51eede6b
+
+## Decisões vigentes
+- Direção C (Oficina criativa) aprovada pelo responsável. Profissional, processo e resultado; modularidade assimétrica e fotografia real. Azul #243B83, amarelo #F8D96D, rosa #F5D9DC, papel #F9F5EE e tinta #27211E são **alvos provisórios**, não tokens aprovados pixel a pixel. Space Grotesk como hipótese a testar, com fallback.
+- Preservar HTML/CSS/JS puro, marca Um Gole de Gabi, primeira pessoa, consultoria primeiro, treinamento e aulas com relevância equivalente, sem promessas financeiras. Não publicar sem autorização.
+- Preservar foto das rosquinhas, acervo de produções reais e jornada de contato por objetivo. Referências a gatos/Bloody Mary somente visuais.
+- Nova arquitetura proposta: hero, serviços, repertório, sobre/formação, Que Seja Doce, método, contato.
+- Seção Que Seja Doce: duas fotos enviadas pelo responsável na conversa, não inseridas até verificar autoria, crédito e autorização comercial. Priorizar a vitória no desafio peruano (não afirmar vitória na temporada); revisar sobreposição de legenda em mobile e destaque editorial. Prévia C.1 não aprovada individualmente, apenas direção C.
+- Fontes editoriais fornecidas: https://sampi.net.br/franca/noticias/1710647/local/2022/05/gabriela-salomao-vence-o-desafio-que-seja-doce-na-teve-com-culinaria-peruana ; https://revistamarieclaire.globo.com/Lifestyle/Receitas/noticia/2022/05/que-seja-doce-aprenda-fazer-uma-releitura-do-suspiro-limeno.html ; https://receitas.globo.com/receitas-da-tv/que-seja-doce/releitura-de-suspiro-limeno-gnt.ghtml . Conferir direitos e fatos antes de publicar. Créditos não confirmados.
+- Prévia para aprovação sempre com PNG desktop e mobile, não apenas HTML.
+## Baseline e pendências
+- Main: 059ec0aac2f41d7bdc24027c15dea26f51eede6b; HTML estático, CSS e JS sem build; 35 WebP, 2 vídeos otimizados. README histórico permanece. WhatsApp configurado em main.js (não reproduzir número nos relatórios); documentação antiga diz pendente. Validação do link sem envio.
+- Sem domínio confirmado; apenas servidor local do candidato no CI. Não alegar auditoria de produção.
+- Revisar texto com Gabriela, modalidade de aulas, direitos das imagens/vídeos, OG image, navegação mobile, controle de movimento, acessibilidade e desempenho.
+- Hipóteses da leitura estática: overflow oculto na raiz pode mascarar clipping; menu mobile reduzido a CTA; mensagem geral não possui opção própria no seletor. Verificar com browser, não tratar hipótese como falha confirmada.
+## Plano
+0: branch, baseline, QA e documentação. 1: sistema visual/navegação. 2: hero. 3: serviços. 4: repertório/vídeos. 5: trajetória, imprensa. 6: método/contato. 7: acessibilidade, responsividade e desempenho. 8: homologação/release somente autorizado.
+## Gates
+Baseline: capturas abertas, resultados do Chromium, axe e Lighthouse registrados; falhas iniciais alimentam backlog, não são mascaradas. Cada sprint visual: prévias desktop/mobile, diferença intencional, teste de reflow 320px, estados/foco, contraste, movimento reduzido, links; nada de envio real. Aprovação visual não equivale a merge. Reversão: abandonar branch sem alterar main; após futuro release, revert do commit aprovado.

@@ -1,0 +1,66 @@
+{
+  "baseUrl": "http://127.0.0.1:4173/",
+  "expectedText": "Um Gole de Gabi",
+  "routes": [
+    {
+      "name": "home",
+      "path": "/",
+      "sections": [
+        ".hero",
+        "#consultoria",
+        "#treinamento",
+        "#aulas",
+        ".bancada",
+        "#sobre",
+        ".steps",
+        "#contato",
+        ".footer"
+      ],
+      "hideForSections": []
+    }
+  ],
+  "viewports": [
+    [
+      320,
+      568
+    ],
+    [
+      360,
+      740
+    ],
+    [
+      375,
+      812
+    ],
+    [
+      390,
+      844
+    ],
+    [
+      412,
+      915
+    ],
+    [
+      768,
+      1024
+    ],
+    [
+      1024,
+      768
+    ],
+    [
+      1280,
+      800
+    ],
+    [
+      1440,
+      900
+    ]
+  ],
+  "sectionWidths": [
+    390,
+    1440
+  ],
+  "extraProfiles": true,
+  "blockThirdParty": false
+}
