@@ -64,6 +64,23 @@ with sync_playwright() as p:
             results.append({"width":width,"goal":goal,"checks":checks})
             page.locator(f'a[data-goal="{goal}"]').first.click()
             results.append({"width":width,"goal":goal,"source":"service-link","checks":{"anchor":urlsplit(page.url).fragment=="contato","selection":page.locator(f'button.goal[data-goal="{goal}"]').get_attribute("aria-pressed")=="true"}})
+        rep=page.locator(".pop-repertoire")
+        rep.locator('[data-filter="todos"]').scroll_into_view_if_needed()
+        results.append({"width":width,"source":"repertoire-default","checks":{"count":rep.locator(".rep-item:visible").count()==4,"total":rep.locator(".rep-item").count()==10,"attribution":"meus alunos" in rep.locator(".sub").inner_text(),"bench_title":page.locator("#pop-bench-title").inner_text().replace("\n"," ")=="O que a gente faz também ensina."}})
+        for cat,n in [("paes",2),("folhados",3),("tortas",2),("doces",3)]:
+            rep.locator(f'[data-filter="{cat}"]').click()
+            results.append({"width":width,"source":"repertoire-filter","category":cat,"checks":{"count":rep.locator(".rep-item:visible").count()==n,"category":rep.locator(f'.rep-item[data-category="{cat}"]:visible').count()==n,"pressed":rep.locator(f'[data-filter="{cat}"]').get_attribute("aria-pressed")=="true"}})
+        rep.locator('[data-filter="todos"]').click()
+        rep.locator(".rep-more").click()
+        results.append({"width":width,"source":"repertoire-expand","checks":{"all":rep.locator(".rep-item:visible").count()==10,"more_hidden":not rep.locator(".rep-more").is_visible()}})
+        photo=rep.locator(".rep-photo").first
+        photo.click()
+        dialog=rep.locator("dialog")
+        results.append({"width":width,"source":"repertoire-dialog","checks":{"open":dialog.evaluate("(d)=>d.open"),"title":dialog.locator("h3").inner_text()=="Croissant em corte","image":dialog.locator("img").evaluate("(i)=>i.decode().then(()=>i.naturalWidth>0)"),"previous_disabled":dialog.locator(".rep-prev").is_disabled()}})
+        dialog.locator(".rep-next").click()
+        results.append({"width":width,"source":"repertoire-dialog-next","checks":{"next":dialog.locator("h3").inner_text()=="Torta de limão com merengue"}})
+        page.keyboard.press("Escape")
+        results.append({"width":width,"source":"repertoire-dialog-close","checks":{"closed":not dialog.evaluate("(d)=>d.open"),"focus":photo.evaluate("(e)=>document.activeElement===e")}})
         ctx.close()
     # Validação de movimento automático real em perfil desktop padrão.
     ctx=browser.new_context(viewport={"width":1440,"height":900},reduced_motion="no-preference")

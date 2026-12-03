@@ -173,23 +173,104 @@
  </div>
 </section>
 
-<!-- REPERTÓRIO -->
-<section class="bancada on-dark section" aria-labelledby="rep-t">
-  <div class="wrap">
-    <p class="eyebrow">Repertório técnico</p>
-    <h2 class="display title" id="rep-t">O que sai da <em>bancada</em>.</h2>
-    <p class="sub">Pães, folhados, tortas e doces finos: uma seleção de produções minhas e de meus alunos, que revela a diversidade de técnicas da panificação e da confeitaria.</p>
-    <div class="tiles">
-      <figure class="tile"><img src="assets/img/croissant-listrado.webp" width="900" height="1125" loading="lazy" decoding="async" alt="Croissant com camadas bem marcadas e listras de glacê vermelho e amarelo"><figcaption><span>Croissant de frutas vermelhas</span></figcaption></figure>
-      <figure class="tile"><img src="assets/img/torta-limao.webp" width="900" height="1125" loading="lazy" decoding="async" alt="Torta de limão com merengue maçaricado e fatias de limão"><figcaption><span>Torta de limão com merengue</span></figcaption></figure>
-      <figure class="tile"><img src="assets/img/pavlova.webp" width="900" height="1125" loading="lazy" decoding="async" alt="Pavlova com chantilly, morango, mirtilo e amora"><figcaption><span>Pavlova de frutas vermelhas</span></figcaption></figure>
-      <figure class="tile"><img src="assets/img/bolos-pote.webp" width="800" height="1000" loading="lazy" decoding="async" alt="Bolinhos em pote com creme, laço rosa e flores"><figcaption><span>Bolos de pote com flores</span></figcaption></figure>
-      <figure class="tile"><img src="assets/img/cannoli.webp" width="900" height="1200" loading="lazy" decoding="async" alt="Cannoli com pistache e açúcar de confeiteiro em prato amarelo"><figcaption><span>Cannoli com pistache</span></figcaption></figure>
-      <figure class="tile"><img src="assets/img/pao-barca.webp" width="900" height="1122" loading="lazy" decoding="async" alt="Pão em formato de barca com pãezinhos dentro"><figcaption><span>Pão-barca de pãezinhos</span></figcaption></figure>
-      <figure class="tile"><img src="assets/img/pain-au-chocolat.webp" width="900" height="1125" loading="lazy" decoding="async" alt="Folhado enrolado com listras de chocolate"><figcaption><span>Folhado de chocolate</span></figcaption></figure>
-      <figure class="tile"><img src="assets/img/macaron-gatinhos.webp" width="800" height="1000" loading="lazy" decoding="async" alt="Macaron pintado com desenhos de gatinhos"><figcaption><span>Macaron pintado à mão</span></figcaption></figure>
-    </div>
-  </div>
+<!-- REPERTÓRIO — Sprint 4, Pop Editorial -->
+<section class="bancada on-dark section pop-repertoire" id="repertorio" aria-labelledby="rep-t">
+ <div class="wrap pop-wrap">
+   <p class="eyebrow">Repertório técnico</p>
+   <h2 class="display title" id="rep-t">O que sai da <em>bancada</em>.</h2>
+   <p class="sub">Pães, folhados, tortas e doces finos: uma seleção de produções minhas e de meus alunos, que revela a diversidade de técnicas da panificação e da confeitaria.</p>
+   <div class="rep-tools" hidden>
+     <div class="rep-filters" role="group" aria-label="Filtrar repertório por especialidade">
+       <button type="button" data-filter="todos" aria-pressed="true">Todos</button>
+       <button type="button" data-filter="paes" aria-pressed="false">Panificação</button>
+       <button type="button" data-filter="folhados" aria-pressed="false">Folhados</button>
+       <button type="button" data-filter="tortas" aria-pressed="false">Tortas</button>
+       <button type="button" data-filter="doces" aria-pressed="false">Doces finos</button>
+     </div>
+     <p class="rep-count" role="status" aria-live="polite"></p>
+   </div>
+   <div class="rep-grid">
+    <figure class="rep-item" data-category="folhados">
+      <a class="rep-photo" href="assets/img/croissant-miolo.webp" aria-label="Ampliar: Croissant em corte">
+        <img src="assets/img/croissant-miolo.webp" width="900" height="1025" loading="lazy" decoding="async" alt="Duas metades de croissant mostrando as camadas internas">
+        <span class="rep-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m15 15 4 4M10.5 8v5M8 10.5h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+      </a>
+      <figcaption><span class="rep-category">Folhados</span><strong class="rep-name">Croissant em corte</strong><span class="rep-tech">Estrutura interna e laminação.</span></figcaption>
+    </figure>
+    <figure class="rep-item" data-category="tortas">
+      <a class="rep-photo" href="assets/img/torta-limao.webp" aria-label="Ampliar: Torta de limão com merengue">
+        <img src="assets/img/torta-limao.webp" width="900" height="1125" loading="lazy" decoding="async" alt="Torta de limão com merengue maçaricado e fatias de limão">
+        <span class="rep-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m15 15 4 4M10.5 8v5M8 10.5h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+      </a>
+      <figcaption><span class="rep-category">Tortas</span><strong class="rep-name">Torta de limão com merengue</strong><span class="rep-tech">Acabamento com bico e maçarico.</span></figcaption>
+    </figure>
+    <figure class="rep-item" data-category="paes">
+      <a class="rep-photo" href="assets/img/pao-barca.webp" aria-label="Ampliar: Pão-barca de pãezinhos">
+        <img src="assets/img/pao-barca.webp" width="900" height="1122" loading="lazy" decoding="async" alt="Pão em formato de barca com pãezinhos dentro">
+        <span class="rep-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m15 15 4 4M10.5 8v5M8 10.5h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+      </a>
+      <figcaption><span class="rep-category">Panificação</span><strong class="rep-name">Pão-barca de pãezinhos</strong><span class="rep-tech">Modelagem e composição de massas.</span></figcaption>
+    </figure>
+    <figure class="rep-item" data-category="doces">
+      <a class="rep-photo" href="assets/img/macaron-gatinhos.webp" aria-label="Ampliar: Macaron pintado à mão">
+        <img src="assets/img/macaron-gatinhos.webp" width="800" height="1000" loading="lazy" decoding="async" alt="Macaron com pequenos desenhos de animais">
+        <span class="rep-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m15 15 4 4M10.5 8v5M8 10.5h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+      </a>
+      <figcaption><span class="rep-category">Doces finos</span><strong class="rep-name">Macaron pintado à mão</strong><span class="rep-tech">Decoração e acabamento de precisão.</span></figcaption>
+    </figure>
+    <figure class="rep-item" data-category="folhados">
+      <a class="rep-photo" href="assets/img/pain-au-chocolat.webp" aria-label="Ampliar: Folhado de chocolate">
+        <img src="assets/img/pain-au-chocolat.webp" width="900" height="1125" loading="lazy" decoding="async" alt="Folhado enrolado com listras de chocolate">
+        <span class="rep-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m15 15 4 4M10.5 8v5M8 10.5h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+      </a>
+      <figcaption><span class="rep-category">Folhados</span><strong class="rep-name">Folhado de chocolate</strong><span class="rep-tech">Camadas e acabamento bicolor.</span></figcaption>
+    </figure>
+    <figure class="rep-item" data-category="doces">
+      <a class="rep-photo" href="assets/img/bolos-pote.webp" aria-label="Ampliar: Bolos de pote com flores">
+        <img src="assets/img/bolos-pote.webp" width="800" height="1000" loading="lazy" decoding="async" alt="Bolinhos com camadas de creme, laço rosa e flores">
+        <span class="rep-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m15 15 4 4M10.5 8v5M8 10.5h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+      </a>
+      <figcaption><span class="rep-category">Doces finos</span><strong class="rep-name">Bolos de pote com flores</strong><span class="rep-tech">Montagem em camadas e apresentação.</span></figcaption>
+    </figure>
+    <figure class="rep-item" data-category="paes">
+      <a class="rep-photo" href="assets/img/pao-brioche.webp" aria-label="Ampliar: Brioche">
+        <img src="assets/img/pao-brioche.webp" width="900" height="1200" loading="lazy" decoding="async" alt="Pãezinhos dourados e brilhantes em uma assadeira">
+        <span class="rep-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m15 15 4 4M10.5 8v5M8 10.5h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+      </a>
+      <figcaption><span class="rep-category">Panificação</span><strong class="rep-name">Brioche</strong><span class="rep-tech">Modelagem de pequenas porções e douramento.</span></figcaption>
+    </figure>
+    <figure class="rep-item" data-category="tortas">
+      <a class="rep-photo" href="assets/img/torta-folhas.webp" aria-label="Ampliar: Torta com decoração de folhas">
+        <img src="assets/img/torta-folhas.webp" width="900" height="1200" loading="lazy" decoding="async" alt="Torta dourada decorada com folhas de massa">
+        <span class="rep-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m15 15 4 4M10.5 8v5M8 10.5h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+      </a>
+      <figcaption><span class="rep-category">Tortas</span><strong class="rep-name">Torta com decoração de folhas</strong><span class="rep-tech">Modelagem decorativa e acabamento de bordas.</span></figcaption>
+    </figure>
+    <figure class="rep-item" data-category="folhados">
+      <a class="rep-photo" href="assets/img/tranca-chocolate.webp" aria-label="Ampliar: Trança de chocolate">
+        <img src="assets/img/tranca-chocolate.webp" width="900" height="1125" loading="lazy" decoding="async" alt="Massa com camadas onduladas de chocolate em forma retangular">
+        <span class="rep-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m15 15 4 4M10.5 8v5M8 10.5h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+      </a>
+      <figcaption><span class="rep-category">Folhados</span><strong class="rep-name">Trança de chocolate</strong><span class="rep-tech">Composição de camadas e desenho da massa.</span></figcaption>
+    </figure>
+    <figure class="rep-item" data-category="doces">
+      <a class="rep-photo" href="assets/img/cannoli.webp" aria-label="Ampliar: Cannoli com pistache">
+        <img src="assets/img/cannoli.webp" width="900" height="1200" loading="lazy" decoding="async" alt="Cannoli com pistache e açúcar de confeiteiro em prato amarelo">
+        <span class="rep-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m15 15 4 4M10.5 8v5M8 10.5h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+      </a>
+      <figcaption><span class="rep-category">Doces finos</span><strong class="rep-name">Cannoli com pistache</strong><span class="rep-tech">Modelagem tubular e finalização.</span></figcaption>
+    </figure>
+   </div>
+   <button class="rep-more" type="button" hidden>Ver todas as 10 produções <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+ </div>
+ <dialog class="rep-dialog" aria-labelledby="rep-dialog-title">
+   <div class="rep-dialog-inner">
+    <div class="rep-dialog-top"><span>Repertório técnico</span><button class="rep-close" type="button" autofocus aria-label="Fechar fotografia">Fechar <span aria-hidden="true">×</span></button></div>
+    <img class="rep-dialog-image" alt="">
+    <h3 id="rep-dialog-title"></h3><p class="rep-dialog-tech"></p>
+    <div class="rep-dialog-nav"><button type="button" class="rep-prev">Anterior</button><span class="rep-position" aria-live="polite"></span><button type="button" class="rep-next">Próxima</button></div>
+   </div>
+ </dialog>
 </section>
 
 <!-- SOBRE -->

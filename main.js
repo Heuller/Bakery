@@ -101,3 +101,44 @@ show("consultoria");
 
 /* Fechar o menu móvel quando o visitante escolher um destino. */
 document.querySelectorAll(".nav-mobile nav a").forEach(a=>a.addEventListener("click",()=>a.closest("details").removeAttribute("open")));
+
+/* Repertório técnico: filtros, divulgação progressiva e ampliação nativa. */
+(() => {
+ const section=document.querySelector(".pop-repertoire");
+ if(!section)return;
+ const cards=[...section.querySelectorAll(".rep-item")];
+ const filters=[...section.querySelectorAll("[data-filter]")];
+ const count=section.querySelector(".rep-count"),more=section.querySelector(".rep-more");
+ const dialog=section.querySelector(".rep-dialog");
+ const full=dialog.querySelector(".rep-dialog-image"),title=dialog.querySelector("#rep-dialog-title"),tech=dialog.querySelector(".rep-dialog-tech");
+ const prev=dialog.querySelector(".rep-prev"),next=dialog.querySelector(".rep-next"),position=dialog.querySelector(".rep-position");
+ let category="todos",expanded=false,current=0,visible=[],returnFocus=null;
+ const render=()=>{
+  const matches=cards.filter(card=>category==="todos"||card.dataset.category===category);
+  visible=category==="todos"&&!expanded?matches.slice(0,4):matches;
+  cards.forEach(card=>card.hidden=!visible.includes(card));
+  filters.forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.filter===category)));
+  count.textContent=visible.length===matches.length?matches.length+" produções":visible.length+" de "+matches.length+" produções";
+  more.hidden=category!=="todos"||expanded||matches.length<=4;
+ };
+ filters.forEach(button=>button.addEventListener("click",()=>{category=button.dataset.filter;expanded=false;render()}));
+ more.addEventListener("click",()=>{expanded=true;render();visible[4]?.querySelector("a").focus()});
+ const updateDialog=()=>{
+  const card=visible[current],img=card.querySelector("img");
+  full.src=card.querySelector("a").href;full.alt=img.alt;
+  title.textContent=card.querySelector(".rep-name").textContent;tech.textContent=card.querySelector(".rep-tech").textContent;
+  position.textContent=(current+1)+" de "+visible.length;
+  prev.disabled=current===0;next.disabled=current===visible.length-1;
+ };
+ if(typeof dialog.showModal==="function"){
+  cards.forEach(card=>{const a=card.querySelector("a");a.addEventListener("click",event=>{
+    if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||event.button!==0)return;
+    event.preventDefault();current=visible.indexOf(card);returnFocus=a;updateDialog();dialog.showModal();
+  })});
+  dialog.querySelector(".rep-close").addEventListener("click",()=>dialog.close());
+  prev.addEventListener("click",()=>{if(current>0){current--;updateDialog();if(prev.disabled)next.focus()}});
+  next.addEventListener("click",()=>{if(current<visible.length-1){current++;updateDialog();if(next.disabled)prev.focus()}});
+  dialog.addEventListener("close",()=>{full.removeAttribute("src");returnFocus?.focus()});
+ }
+ section.querySelector(".rep-tools").hidden=false;render();
+})();
