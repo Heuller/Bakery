@@ -24,6 +24,9 @@ with sync_playwright() as p:
             results.append({"width":width,"source":"mobile-menu-close","checks":{"closed":menu.get_attribute("open") is None}})
         else:
             results.append({"width":width,"source":"desktop-menu","checks":{"links":page.locator(".nav-links a:visible").count()==4,"contact":page.locator(".nav-contact").is_visible()}})
+        if width==390:
+            bounds=page.locator(".nav-bar").bounding_box()
+            results.append({"width":width,"source":"mobile-header","checks":{"compact":bool(bounds and bounds["height"]<100),"menu_visible":page.locator(".nav-mobile summary").is_visible(),"contact_visible":page.locator(".nav-contact").is_visible(),"no_fouet":not page.locator(".hero-doodle-whisk").is_visible()}})
         portrait=page.locator(".hero-portrait img")
         portrait.wait_for(state="visible")
         page.locator(".hero-visual img").evaluate_all("(images)=>Promise.all(images.map(i=>i.decode()))")
