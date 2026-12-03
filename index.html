@@ -30,6 +30,7 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z" fill="currentColor"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 18 18"><path d="M2 9h13M10 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="6.7" r="1.15" fill="currentColor"/></symbol>
   <symbol id="i-check" viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="currentColor"/><path d="m5.5 10.3 3 3 6-6.3" fill="none" style="stroke:var(--tick)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
@@ -430,7 +431,11 @@
           <span class="eyebrow">Sua mensagem</span>
           <p id="preview" aria-live="polite">Olá, Gabi! Vi o seu site e gostaria de conversar.</p>
         </div>
+        <div class="contact-actions">
         <a class="btn btn-lg btn-yellow" id="wa-go" href="https://wa.me/5516991231992?text=Ol%C3%A1%2C%20Gabi!%20Vi%20o%20seu%20site%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener">Abrir conversa no WhatsApp <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <p class="contact-alternative">Se preferir, também pode falar comigo pelo Instagram.</p>
+          <a class="btn contact-instagram" href="https://ig.me/m/umgoledegabi" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" focusable="false"><use href="#i-instagram"/></svg><span>Falar pelo Instagram</span><svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+        </div>
       </div>
     </div>
   </div>
@@ -440,9 +445,13 @@
 
 <footer class="footer">
   <div class="wrap footer-bar">
-    <div class="brand"><b>Um Gole de Gabi</b><a href="https://www.instagram.com/umgoledegabi/" target="_blank" rel="noopener">@umgoledegabi</a></div>
+    <div class="footer-identity">
+      <div class="brand"><b>Um Gole de Gabi</b><a href="https://www.instagram.com/umgoledegabi/" target="_blank" rel="noopener noreferrer">@umgoledegabi</a></div>
+      <p>Receitas, aulas e bastidores da cozinha.</p>
+      <a class="footer-instagram" href="https://www.instagram.com/umgoledegabi/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" focusable="false"><use href="#i-instagram"/></svg><span>Acompanhar no Instagram</span><svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+    </div>
     <nav aria-label="Rodapé"><a href="#consultoria">Consultoria</a><a href="#treinamento">Treinamento</a><a href="#aulas">Aulas particulares</a><a href="#sobre">Sobre</a></nav>
-    <div class="footer-meta"><small>© 2026 Gabriela Salomão · Um Gole de Gabi</small><button id="controle-movimento" class="site-motion-toggle" type="button" hidden aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="motion-pause-icon" d="M7 4v12M13 4v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="motion-play-icon" d="M6 4l10 6-10 6z" fill="currentColor"/></svg><span>Reduzir movimentos</span></button></div>
+    <div class="footer-meta"><button id="controle-movimento" class="site-motion-toggle" type="button" hidden aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="motion-pause-icon" d="M7 4v12M13 4v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="motion-play-icon" d="M6 4l10 6-10 6z" fill="currentColor"/></svg><span>Reduzir movimentos</span></button><small>© 2026 Gabriela Salomão · Um Gole de Gabi</small></div>
   </div>
 </footer>
 
