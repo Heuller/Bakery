@@ -590,3 +590,49 @@ html[data-motion="paused"] .rep-photo:hover .rep-zoom{transform:none}
 @media(max-width:350px){.pop-repertoire .rep-grid{gap:15px 9px}.pop-repertoire .rep-item figcaption{margin-inline:3px}.pop-repertoire .rep-name{padding:5px 7px;font-size:.7rem}}
 @media(min-width:701px){.pop-repertoire .rep-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 20px}.pop-repertoire .rep-name{font-size:.88rem}.pop-repertoire .rep-item:nth-child(even){margin-top:19px}}
 @media(min-width:961px){.pop-repertoire .rep-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 22px}.pop-repertoire .rep-photo{border-radius:22px}.pop-repertoire .rep-name{font-size:.91rem}}
+
+/* Sprint 5 — trajetória editorial, sem cronologia inventada. */
+.pop-about{background:var(--p2-yellow);color:var(--p2-ink);padding-block:clamp(44px,9vw,86px);border:0;overflow:visible}
+.story-intro{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+.story-heading .eyebrow{color:var(--p2-ink)}
+.story-heading h2{font:800 clamp(2.65rem,10vw,5.1rem)/.99 var(--display);letter-spacing:-.047em;text-wrap:balance;margin-top:12px}
+.story-heading h2 span{color:var(--p2-red)}
+.story-portrait{width:min(100%,420px);margin:0 auto;border:1.5px solid var(--p2-ink);background:var(--p2-paper);padding:5px;border-radius:16px 16px 45% 45% / 16px 16px 28% 28%;box-shadow:4px 5px 0 var(--p2-ink);overflow:hidden}
+.story-portrait img{display:block;width:100%;height:auto;border-radius:inherit}
+.story-copy{display:grid;gap:14px;align-self:center;font:400 1rem/1.6 var(--body);max-width:63ch}
+.story-knowledge{border-top:1px solid var(--p2-ink);margin-top:30px;padding-top:24px;max-width:100%}
+.story-knowledge h3{font:800 clamp(1.75rem,7vw,2.65rem)/1.09 var(--display);letter-spacing:-.035em;max-width:28ch}
+.story-knowledge p{margin-top:13px;font:400 1rem/1.6 var(--body);max-width:75ch}
+.story-credentials{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 15px;margin-top:23px}
+.story-credentials>div{border-top:1px solid var(--p2-ink);padding-top:10px;display:grid;gap:4px;min-width:0}
+.story-credentials span{font:600 .74rem/1.4 var(--body)}
+.story-credentials strong{font:800 1.05rem/1.3 var(--display);overflow-wrap:anywhere}
+.pop-award-story{background:var(--p2-pink);color:var(--p2-ink);padding-block:clamp(40px,8vw,76px);border-bottom:1px solid var(--p2-ink)}
+.award-editorial{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.award-heading .eyebrow{display:flex;align-items:center;gap:8px;color:var(--p2-red)}
+.award-heading .eyebrow svg{width:17px;height:17px}
+.award-heading h2{font:800 clamp(2.75rem,11vw,5.4rem)/.98 var(--display);letter-spacing:-.05em;margin-top:13px}
+.award-heading h2 em{font-style:normal;display:inline-block;background:var(--p2-yellow);padding:0 .08em;border-radius:.05em}
+.award-subtitle{font:700 1.12rem/1.4 var(--display);margin-top:15px;max-width:33ch}
+.award-copy p{font:400 1rem/1.6 var(--body);max-width:61ch}
+.award-links{margin-top:19px;border-top:1px solid var(--p2-ink)}
+.award-links a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;min-height:55px;border-bottom:1px solid var(--p2-ink);text-decoration:none;color:var(--p2-ink)}
+.award-links a span{display:grid;gap:3px}
+.award-links small{font:500 .76rem/1.4 var(--body)}
+.award-links strong{font:700 1rem/1.3 var(--body)}
+.award-links svg,.story-contact svg{width:20px;height:20px;flex:none}
+.award-links a:hover strong,.story-social:hover{text-decoration:underline;text-underline-offset:3px}
+.story-actions{display:grid;gap:15px;margin-top:27px;align-items:center}
+.story-contact{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--p2-ink);color:var(--p2-paper);min-height:52px;border-radius:999px;padding:13px 17px;text-decoration:none;font:700 .94rem/1.35 var(--body)}
+.story-contact:hover{background:var(--p2-red);color:var(--p2-paper)}
+.story-social{display:inline-flex;align-items:center;min-height:44px;font:600 .88rem/1.4 var(--body);color:var(--p2-ink)}
+@media(min-width:701px){
+ .story-intro{grid-template-columns:minmax(0,.8fr) minmax(0,1fr);grid-template-areas:"photo head" "photo copy";gap:20px 40px;align-items:start}
+ .story-heading{grid-area:head;align-self:end}
+ .story-portrait{grid-area:photo;align-self:center}
+ .story-copy{grid-area:copy;align-self:start}
+ .story-credentials{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .award-editorial{grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:35px;align-items:start}
+ .story-actions{display:flex;flex-wrap:wrap;gap:22px}
+ .story-contact{min-width:240px}
+}
