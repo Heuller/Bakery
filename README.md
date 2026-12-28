@@ -8,6 +8,14 @@ Site profissional de Gabriela Salomão David — confeitaria, panificação, doc
 
 Landing page estática, mobile-first, em português. HTML, CSS e JavaScript nativos, sem framework, banco de dados, formulário servidor, rastreamento instalado ou dependências de execução próprias. Fontes via Google Fonts; player oficial do YouTube sob demanda. A Vercel publica somente a pasta dist construída a partir da lista explícita de arquivos em vercel.json.
 
+## AC9.3 • Candidata em revisão
+
+[Prévia protegida](https://umgoledegabi-287a8jhwm-heullers-projects.vercel.app/) · Revisão funcional `83e6860806b3`. A integração e a publicação dependem de aprovação.
+
+A apresentação diferencia aulas particulares de consultoria e treinamento em Ribeirão Preto e região. A consultoria inclui um atalho para treinamento. A mensagem editável de WhatsApp não presume que o estabelecimento seja um restaurante. Destino do contato preservado.
+
+Conferir as quatro escolhas na área de contato e comparar o rascunho com a mensagem do link sem enviá-la. O pacote inclui sitemap.xml e robots.txt, dados estruturados, descrição da imagem social e rótulos acessíveis revisados.
+
 ## Estado da entrega — 03/12/2026
 
 **Projeto concluído, aprovado pelo responsável e publicado em produção.** A versão final incorpora as Sprints 1–8, inclusive método de ensino, contato pelo Instagram e acabamento do rodapé. Não há novas intervenções criativas previstas. Alterações futuras são manutenção ou evolução sob solicitação.
