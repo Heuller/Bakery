@@ -1,5 +1,5 @@
 {
   "framework": null,
-  "buildCommand": "mkdir -p dist && cp index.html styles.css main.js robots.txt sitemap.xml dist/ && cp -R assets dist/",
+  "buildCommand": "mkdir -p dist && cp index.html styles.css main.js robots.txt sitemap.xml googlefe5983b0b6768882.html dist/ && cp -R assets dist/",
   "outputDirectory": "dist"
 }
